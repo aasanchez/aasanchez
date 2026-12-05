@@ -1,0 +1,22 @@
+:root {
+  color-scheme: light dark;
+  --max-width: 42rem;
+}
+
+body {
+  margin: 0 auto;
+  padding: 1.5rem;
+  max-width: var(--max-width);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+header nav {
+  display: flex;
+  gap: 1rem;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+}

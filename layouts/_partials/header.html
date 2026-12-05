@@ -1,0 +1,6 @@
+<header>
+  <nav>
+    <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  </nav>
+</header>

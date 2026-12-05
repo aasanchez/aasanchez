@@ -1,0 +1,10 @@
+baseURL = "https://aasanchez.me/"
+languageCode = "en"
+title = "Alexis Sánchez"
+
+[params]
+  description = "Personal website of Alexis Sánchez, software engineer."
+  github = "https://github.com/aasanchez"
+
+[markup.goldmark.renderer]
+  unsafe = false
