@@ -32,7 +32,7 @@ import portrait from "../assets/alexis-sanchez.jpg";
 
   <section class="section" id="about">
     <SectionHead num="01" label="About" headline={cv.about.headline} />
-    <p class="prose">{cv.about.text}</p>
+    {cv.about.text.split("\n\n").map((paragraph) => <p class="prose">{paragraph}</p>)}
   </section>
 
   <section class="section" id="experience">
