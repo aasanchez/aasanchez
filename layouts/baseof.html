@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }}{{ with site.Data.cv.role }} · {{ . }}{{ end }}</title>
+  <title>{{ site.Title }}{{ with hugo.Data.cv.role }} · {{ . }}{{ end }}</title>
   <meta name="description" content="{{ site.Params.description }}">
   <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14201c" media="(prefers-color-scheme: dark)">

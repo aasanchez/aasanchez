@@ -1,5 +1,5 @@
 baseURL = "https://aasanchez.me/"
-languageCode = "en"
+locale = "en"
 title = "Alexis Sánchez"
 disableKinds = ["section", "taxonomy", "term", "rss"]
 
