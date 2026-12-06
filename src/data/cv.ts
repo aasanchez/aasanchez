@@ -44,7 +44,7 @@ export const cv: CV = {
   },
   "about": {
     "headline": "Engineering strategy, *hands on* the code.",
-    "text": "I scale engineering teams, modernise platforms and keep engineering work tied to business results. My focus is engineering strategy, platform modernisation, cybersecurity and practical AI adoption. I still build: Go and Python services, Kubernetes platforms, and AI tools with human review before anything reaches production."
+    "text": "I lead engineering organisations that build and run B2B platforms. I work on engineering strategy, platform modernisation, delivery, security and the practical use of AI in software teams. I like to stay close to the code, mostly in Go, Python and TypeScript, on cloud and Kubernetes platforms."
   },
   "experience": {
     "headline": "Where I have *worked*.",
@@ -54,13 +54,10 @@ export const cv: CV = {
         "role": "Head of Engineering",
         "period": "Dec 2024 – Sep 2026",
         "location": "Málaga, Spain",
-        "intro": "Led the multidisciplinary engineering and integration teams of a B2B game aggregation platform for operators, game providers and aggregators, reporting to the CTO.",
+        "intro": "Led the engineering and integration teams of a B2B game aggregation platform that connects operators, game providers and aggregators.",
         "summary": [
-          "Defined and delivered the global integration roadmap for 140 partners in multiple markets.",
-          "Led workforce planning, mentoring and capability development for 50 engineers.",
-          "Optimised GitLab CI/CD pipelines and automated testing, security checks and releases, lowering deployment lead time by 60%.",
-          "Deployed the Grafana LGTM stack and built an observability-first culture, reducing mean time to resolution by 34%.",
-          "Built a RAG pipeline for customer support in Go, Python and pgVector, cutting average answer response time by more than two-thirds."
+          "Set the technical direction, integration roadmap and engineering standards for about 50 engineers.",
+          "Led DevOps, observability and AI adoption across development, testing and customer support."
         ],
         "tags": [
           "Go",
@@ -68,8 +65,7 @@ export const cv: CV = {
           "React",
           "Java",
           "Kubernetes",
-          "AWS",
-          "LangGraph"
+          "AWS"
         ]
       },
       {
@@ -77,18 +73,15 @@ export const cv: CV = {
         "role": "Software Engineering Manager",
         "period": "Feb 2024 – Oct 2024",
         "location": "Remote, Malta",
-        "intro": "Led the casino engineering teams of a B2B white-label casino platform for crypto and regular operators, reporting to the CTO.",
+        "intro": "Led the casino engineering teams of a B2B white-label casino platform for crypto and regular operators.",
         "summary": [
-          "Directed five crypto casino launches and set secure development practices and release standards, reducing production incidents by 67%.",
-          "Moved services from a PHP monolith to Go microservices, increasing system throughput 1.5×.",
-          "Improved delivery efficiency by 27% through CI/CD, infrastructure standards and observability."
+          "Owned the casino technology roadmap and modernised the platform, moving services to Go."
         ],
         "tags": [
           "Go",
           "PHP",
           "Kubernetes",
-          "Azure",
-          "OpenTelemetry"
+          "Azure"
         ]
       },
       {
@@ -96,18 +89,15 @@ export const cv: CV = {
         "role": "Director of Engineering",
         "period": "Jan 2022 – Sep 2023",
         "location": "Málaga, Spain",
-        "intro": "Led the growth of the software engineering department for an EV charging business with IoT charging devices and dynamic pricing, reporting to the CTO.",
+        "intro": "Built and led the software engineering department of an EV charging business with IoT charging devices and dynamic pricing.",
         "summary": [
-          "Grew the engineering organisation from 6 to 117 engineers through workforce planning, recruitment and structured onboarding.",
-          "Turned strategic priorities into an engineering roadmap and improved delivery predictability by 70%.",
-          "Introduced engineering standards, code review and QA processes, reducing production defects by 45%."
+          "Grew the engineering team from 6 to 117 engineers and set up its roadmap, standards and career paths."
         ],
         "tags": [
           "Go",
           "TypeScript",
           "Kubernetes",
-          "Keycloak",
-          "OpenAPI"
+          "AWS"
         ]
       },
       {
@@ -115,15 +105,10 @@ export const cv: CV = {
         "role": "Senior Software Engineer / Architect",
         "period": "Nov 2020 – Oct 2021",
         "location": "Málaga, Spain",
-        "intro": "Designed the software architecture for new product migrations at Payslip.com, a global payroll platform.",
-        "summary": [
-          "Led the payroll engine migration, raising its throughput 1.35×.",
-          "Introduced end-to-end testing and built internal tooling for project visibility."
-        ],
+        "intro": "Designed the software architecture for product migrations on a global payroll platform, and coached the teams that built them.",
         "tags": [
           "Go",
-          "React",
-          "Neo4j"
+          "React"
         ]
       },
       {
@@ -131,17 +116,11 @@ export const cv: CV = {
         "role": "Head of Development",
         "period": "Oct 2019 – Sep 2020",
         "location": "St. Julian's, Malta",
-        "intro": "Led the software engineering teams of an iGaming affiliate company, reporting to the CTO.",
-        "summary": [
-          "Led 60 engineers and set up a 34-person engineering team for the Spain market expansion.",
-          "Led the move to Kubernetes and improved CI/CD on AWS, cutting release lead time by more than a quarter.",
-          "Improved architecture and quality practices, cutting production defects to less than a third of their previous level."
-        ],
+        "intro": "Led the software engineering teams of an iGaming affiliate company, including the move to Kubernetes and a new engineering team in Spain.",
         "tags": [
           "Kubernetes",
           "AWS",
-          "PHP",
-          "Go"
+          "PHP"
         ]
       },
       {
@@ -150,10 +129,6 @@ export const cv: CV = {
         "period": "Nov 2017 – Nov 2019",
         "location": "St. Julian's, Malta",
         "intro": "Led the front-end teams of a casino platform company that sold white-label and turnkey solutions.",
-        "summary": [
-          "Grew the front-end team from 24 to 37 engineers.",
-          "Designed an internal framework for new brand launches that cut implementation time by 48%."
-        ],
         "tags": [
           "Angular",
           "TypeScript"
@@ -164,62 +139,23 @@ export const cv: CV = {
         "role": "Director of Engineering",
         "period": "Nov 2015 – Sep 2017",
         "location": "Sliema, Malta",
-        "intro": "Led the engineering department of a casino operator, with 40 engineers, reporting to the founder.",
-        "summary": [
-          "Designed a microservices architecture of 75 services and improved application performance by 35%.",
-          "Led the migration to AWS, raising availability to 98%.",
-          "Designed game data processing on Hadoop, cutting processing time by more than a third."
-        ],
+        "intro": "Led the engineering department of a casino operator, including its microservices platform and its migration to AWS.",
         "tags": [
           "AWS",
-          "Hadoop",
           "Microservices"
         ]
       },
       {
-        "company": "Universidad Yacambu",
-        "role": "Associate Professor, part-time",
-        "period": "Jan 2014 – Oct 2015",
-        "location": "Cabudare, Venezuela",
-        "intro": "Taught microcontroller, electronics and embedded programming courses to more than 100 students a year.",
-        "summary": [
-          "Gave 10 conference presentations and judged 20 dissertations."
-        ]
-      },
-      {
-        "company": "Corpoclic C.A.",
-        "role": "Senior Software Developer Team Lead, part-time",
-        "period": "Sep 2014 – Sep 2015",
-        "location": "Barquisimeto, Venezuela",
-        "intro": "Led the development team of two operator-run casino brands, JuegaEnLinea and GameBet, reporting to the CTO.",
+        "company": "Earlier roles in Venezuela",
+        "role": "Software developer, team lead and associate professor",
+        "period": "2009 – 2015",
+        "location": "Barquisimeto and Cabudare",
+        "intro": "Built business systems, websites and casino platforms, and led small development teams at Good News Consulting, Disproweb and Corpoclic. Taught embedded systems part-time at Universidad Yacambu.",
         "tags": [
           "Java",
-          "AWS",
-          "PostgreSQL"
-        ]
-      },
-      {
-        "company": "Disproweb C.A.",
-        "role": "Software Developer",
-        "period": "Jul 2012 – Sep 2014",
-        "location": "Barquisimeto, Venezuela",
-        "intro": "Started as a developer and went on to lead a team of five that delivered more than 400 websites, SaaS products and back-office systems.",
-        "tags": [
           "Python",
           "PHP",
           "PostgreSQL"
-        ]
-      },
-      {
-        "company": "Good News Consulting Group",
-        "role": "Software Developer, part-time",
-        "period": "Jan 2009 – Oct 2012",
-        "location": "Barquisimeto, Venezuela",
-        "intro": "Designed and ran business systems while studying: ERP, CRM, e-commerce and automation, with 99.98% uptime.",
-        "tags": [
-          "PHP",
-          "Perl",
-          "MySQL"
         ]
       }
     ]
