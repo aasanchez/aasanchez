@@ -1,27 +1,6 @@
 ---
 // A cookie notice that exists only to say there are no cookies.
 // Closing it stores the date in localStorage (not a cookie), so it stays closed.
-// The "Check it with your AI" dialog gives a prompt to audit that claim.
-
-const repo = "https://github.com/aasanchez/aasanchez";
-const site = Astro.site?.origin ?? "https://aasanchez.me";
-
-const auditPrompt = `Audit the repository ${repo} (the site lives in web/) and the live site built from it, ${site}/. Treat every claim below as unproven. Try to disprove each one.
-
-Claims:
-1. The site sets no cookies, on any page.
-2. There is no analytics, tracking pixel, fingerprinting or session recording.
-3. Every script, style, font and image is served from the site's own origin. No third-party scripts, frames, fonts or embeds.
-4. Nothing of the visitor's is stored in the browser. The only exception is the date this notice was closed (localStorage key aasanchez.noticeDismissedAt).
-5. The page sends no requests to other origins. External links (LinkedIn, GitHub) are plain links that only load when clicked.
-6. The site is static and hosted on GitHub Pages. Say what GitHub itself may log as the host, and keep that apart from what the site does.
-
-Check the live site, not only the source:
-- Load / and /blog/ in a clean browser profile and list every request, cookie and storage entry.
-- Compare the served HTML and assets with a build of web/ from the default branch.
-If you cannot reach the live site, say so and mark those checks as not done.
-
-Report each finding with a severity (critical, high, medium, low, info), the claim it affects and the evidence (file and line, command and output, or URL and response). List what you could not verify. Do not give an overall pass or fail.`;
 ---
 
 <aside class="notice" id="privacy-notice" aria-labelledby="privacy-title" hidden>
@@ -31,32 +10,12 @@ Report each finding with a severity (critical, high, medium, low, info), the cla
     No cookies, no profiles, no data to sell. This site has no analytics and loads nothing from other
     sites. Every Eurocrat's dream: this banner only exists to tell you it isn't needed.
   </p>
-  <button type="button" class="notice-link" id="audit-open">
-    Check it with your AI <span aria-hidden="true">→</span>
-  </button>
   <button type="button" class="notice-ok" id="privacy-ok">I believe you</button>
-
-  <dialog class="audit" id="audit" aria-labelledby="audit-title">
-    <p class="notice-kicker">don't trust, verify</p>
-    <h2 id="audit-title">Audit the code yourself</h2>
-    <p class="notice-text">
-      Copy this text and paste it into your AI coding agent. It will review the source code and the live
-      site, and tell you whether anything tracks you.
-    </p>
-    <textarea readonly rows="10" aria-label="Audit prompt">{auditPrompt}</textarea>
-    <p class="audit-status" role="status"></p>
-    <div class="audit-actions">
-      <button type="button" class="notice-ok" id="audit-close">Close</button>
-      <button type="button" class="notice-ok is-primary" id="audit-copy">Copy text</button>
-    </div>
-  </dialog>
 </aside>
 
 <script>
   const KEY = "aasanchez.noticeDismissedAt";
   const notice = document.getElementById("privacy-notice");
-  const dialog = document.getElementById("audit") as HTMLDialogElement | null;
-  const status = dialog?.querySelector<HTMLElement>(".audit-status");
 
   let dismissed = false;
   try {
@@ -74,24 +33,6 @@ Report each finding with a severity (critical, high, medium, low, info), the cla
       // Ignore: the notice still closes for this page view.
     }
     if (notice) notice.hidden = true;
-  });
-
-  document.getElementById("audit-open")?.addEventListener("click", () => {
-    if (status) status.textContent = "";
-    dialog?.showModal();
-  });
-
-  document.getElementById("audit-close")?.addEventListener("click", () => dialog?.close());
-
-  document.getElementById("audit-copy")?.addEventListener("click", async () => {
-    const text = dialog?.querySelector("textarea")?.value ?? "";
-    try {
-      await navigator.clipboard.writeText(text);
-      if (status) status.textContent = "Copied. Paste it into your AI agent.";
-    } catch {
-      dialog?.querySelector("textarea")?.select();
-      if (status) status.textContent = "Select the text and copy it by hand.";
-    }
   });
 </script>
 
@@ -143,22 +84,6 @@ Report each finding with a severity (critical, high, medium, low, info), the cla
     color: var(--muted);
   }
 
-  .notice-link {
-    justify-self: start;
-    margin-top: 0.25rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
-
   .notice-ok {
     padding: 0.55rem 1rem;
     border: 2px solid var(--ink);
@@ -179,61 +104,9 @@ Report each finding with a severity (critical, high, medium, low, info), the cla
     box-shadow: 2px 2px 0 var(--ink);
   }
 
-  .notice-ok.is-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-  }
-
   #privacy-ok {
     grid-column: 2;
-    grid-row: 2 / span 3;
-  }
-
-  .audit {
-    width: min(40rem, calc(100vw - 2rem));
-    padding: 1.25rem;
-    border: 2px solid var(--ink);
-    border-radius: 0.6rem;
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 5px 5px 0 var(--ink);
-  }
-
-  .audit::backdrop {
-    background: color-mix(in srgb, var(--ink) 45%, transparent);
-  }
-
-  .audit h2 {
-    margin: 0.1rem 0 0.4rem;
-  }
-
-  .audit textarea {
-    width: 100%;
-    min-height: 12rem;
-    margin-top: 0.75rem;
-    padding: 0.75rem;
-    resize: vertical;
-    border: 0;
-    border-radius: 0.4rem;
-    background: #14201c;
-    color: #ece6da;
-    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-
-  .audit-status {
-    min-height: 1.25rem;
-    margin: 0.4rem 0;
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-
-  .audit-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.6rem;
+    grid-row: 2 / span 2;
   }
 
   @media (max-width: 30rem) {
