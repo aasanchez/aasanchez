@@ -1,0 +1,260 @@
+---
+// Skills drawn as an architecture diagram: one tier per row, from the user
+// down to the cloud, each with the tools I would pick for it. The tools that
+// span every tier sit in a rail on the right.
+import type { Tier, ToolBlock } from "../data/cv";
+
+interface Props {
+  tiers: Tier[];
+  crossCutting: ToolBlock[];
+}
+
+const { tiers, crossCutting } = Astro.props;
+---
+
+<div class="arch" data-arch>
+  <ol class="tiers" aria-label="Architecture tiers, from the user down to the cloud">
+    {
+      tiers.map((tier, i) => (
+        <li class="tier" style={`--i: ${i}`}>
+          <div class="tier-head">
+            <span class="tier-num" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3>{tier.name}</h3>
+            <p>{tier.role}</p>
+          </div>
+          <div class="blocks">
+            {tier.blocks.map((block) => (
+              <div class="block">
+                <h4>{block.name}</h4>
+                <ul aria-label={block.name}>
+                  {block.tools.map((tool) => (
+                    <li>{tool}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <aside class="rail" aria-label="Across every tier">
+    <p class="rail-label">Across every tier</p>
+    {
+      crossCutting.map((block) => (
+        <div class="block">
+          <h4>{block.name}</h4>
+          <ul aria-label={block.name}>
+            {block.tools.map((tool) => (
+              <li>{tool}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </aside>
+</div>
+
+<script>
+  // Build the diagram tier by tier as it scrolls into view. Without
+  // JavaScript, or with reduced motion, it shows complete from the start.
+  const arch = document.querySelector<HTMLElement>("[data-arch]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (arch && !reduce && "IntersectionObserver" in window) {
+    arch.classList.add("is-animated");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          arch.classList.add("is-visible");
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    observer.observe(arch);
+  }
+</script>
+
+<style>
+  .arch {
+    --gap: 1.75rem;
+    --wire: color-mix(in srgb, var(--ink) 35%, transparent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 1rem;
+  }
+
+  .tiers {
+    display: grid;
+    gap: var(--gap);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tier {
+    position: relative;
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    transition:
+      opacity 0.5s ease calc(var(--i) * 110ms),
+      transform 0.5s ease calc(var(--i) * 110ms);
+  }
+
+  /* Arrow from each tier down to the next, like a request going through. */
+  .tier:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: var(--gap);
+    border-left: 2px dashed var(--wire);
+  }
+
+  .tier:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(100% + var(--gap) - 0.45rem);
+    left: calc(50% - 0.3rem);
+    border: 0.35rem solid transparent;
+    border-top-color: var(--wire);
+    border-bottom: 0;
+  }
+
+  .tier-head {
+    display: grid;
+    align-content: center;
+    gap: 0.1rem;
+  }
+
+  .tier-num {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+
+  .tier-head h3 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .tier-head p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .blocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .block {
+    flex: 1 1 12rem;
+    padding: 0.75rem 0.9rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 0.5rem;
+    background: var(--bg);
+  }
+
+  .block h4 {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .block ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .block li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .block li:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1.5px dashed var(--accent);
+    border-radius: 0.75rem;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0 10px,
+      color-mix(in srgb, var(--accent) 6%, transparent) 10px 11px
+    );
+    transition: opacity 0.6s ease 0.7s;
+  }
+
+  .rail .block {
+    flex: none;
+  }
+
+  .rail-label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .is-animated:not(.is-visible) .tier {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  .is-animated:not(.is-visible) .rail {
+    opacity: 0;
+  }
+
+  @media (max-width: 52rem) {
+    .arch {
+      grid-template-columns: 1fr;
+    }
+
+    .tier {
+      grid-template-columns: 1fr;
+    }
+
+    .tier-head {
+      grid-template-columns: auto 1fr;
+      column-gap: 0.6rem;
+      align-items: baseline;
+    }
+
+    .tier-head p {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
