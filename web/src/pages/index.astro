@@ -64,16 +64,40 @@ import portrait from "../assets/alexis-sanchez.jpg";
 
   <section class="section" id="skills">
     <SectionHead num="03" label="Skills" headline={cv.skills.headline} />
-    <div class="skill-groups">
-      {
-        cv.skills.groups.map((group) => (
-          <div class="skill-group">
-            <h3>{group.name}</h3>
-            <Tags items={group.items} label={group.name} />
-          </div>
-        ))
-      }
+    <div class="platform">
+      <ol class="platform-layers" aria-label="Skills by platform layer, top to bottom">
+        {
+          cv.skills.layers.map((layer, i) => {
+            const level = cv.skills.layers.length - i;
+            return (
+              <li class="layer" style={`--level: ${level}`}>
+                <span class="layer-level" aria-hidden="true">
+                  L{level}
+                </span>
+                <div class="layer-head">
+                  <h3>{layer.name}</h3>
+                  <p>{layer.role}</p>
+                </div>
+                <Tags items={layer.items} label={layer.name} />
+              </li>
+            );
+          })
+        }
+      </ol>
+      <aside class="platform-rail" aria-label={cv.skills.crossCutting.name}>
+        <div class="rail-head">
+          <h3>{cv.skills.crossCutting.name}</h3>
+          <p>{cv.skills.crossCutting.role}</p>
+        </div>
+        <ul class="rail-items">
+          {cv.skills.crossCutting.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </aside>
     </div>
+    <p class="spoken">
+      <span>Languages</span>
+      {cv.skills.languages.join(" · ")}
+    </p>
   </section>
 
 

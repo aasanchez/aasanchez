@@ -12,6 +12,12 @@ export interface Role {
   tags?: string[];
 }
 
+export interface SkillLayer {
+  name: string;
+  role: string;
+  items: string[];
+}
+
 export interface CV {
   name: string;
   role: string;
@@ -22,7 +28,14 @@ export interface CV {
   /** Separate paragraphs with a blank line (\n\n). */
   about: { headline: string; text: string };
   experience: { headline: string; items: Role[] };
-  skills: { headline: string; groups: { name: string; items: string[] }[] };
+  /** Platform layers, listed top (closest to the business) to bottom (foundation). */
+  skills: {
+    headline: string;
+    layers: SkillLayer[];
+    /** Practices that run through every layer. */
+    crossCutting: SkillLayer;
+    languages: string[];
+  };
   contact: { headline: string; text: string; links: { label: string; url: string }[] };
 }
 
@@ -159,9 +172,10 @@ export const cv: CV = {
   },
   "skills": {
     "headline": "What I *work with*.",
-    "groups": [
+    "layers": [
       {
         "name": "Leadership",
+        "role": "Strategy, roadmaps and the teams that deliver them.",
         "items": [
           "Engineering strategy",
           "Technology roadmaps",
@@ -171,7 +185,28 @@ export const cv: CV = {
         ]
       },
       {
+        "name": "AI & LLM",
+        "role": "AI built into how teams plan, build and operate.",
+        "items": [
+          "RAG",
+          "Agents with human review",
+          "pgVector",
+          "LangChain",
+          "LangGraph"
+        ]
+      },
+      {
+        "name": "Frontend",
+        "role": "Interfaces for products and internal tools.",
+        "items": [
+          "React",
+          "Next.js",
+          "TypeScript"
+        ]
+      },
+      {
         "name": "Backend",
+        "role": "Services and APIs that carry the business.",
         "items": [
           "Go",
           "Python",
@@ -184,7 +219,18 @@ export const cv: CV = {
         ]
       },
       {
+        "name": "Data",
+        "role": "Storage, streams and search.",
+        "items": [
+          "PostgreSQL",
+          "Redis",
+          "Kafka",
+          "Elasticsearch"
+        ]
+      },
+      {
         "name": "Cloud & DevOps",
+        "role": "The infrastructure and pipelines everything runs on.",
         "items": [
           "AWS",
           "Azure",
@@ -194,48 +240,24 @@ export const cv: CV = {
           "Helm",
           "GitLab CI/CD"
         ]
-      },
-      {
-        "name": "AI & LLM",
-        "items": [
-          "RAG",
-          "Agents with human review",
-          "pgVector",
-          "LangChain",
-          "LangGraph"
-        ]
-      },
-      {
-        "name": "Observability & Security",
-        "items": [
-          "Grafana LGTM",
-          "Prometheus",
-          "OpenTelemetry",
-          "Keycloak",
-          "OAuth 2.0",
-          "DevSecOps"
-        ]
-      },
-      {
-        "name": "Data & Frontend",
-        "items": [
-          "PostgreSQL",
-          "Redis",
-          "Kafka",
-          "Elasticsearch",
-          "React",
-          "Next.js",
-          "TypeScript"
-        ]
-      },
-      {
-        "name": "Languages",
-        "items": [
-          "Spanish (native)",
-          "English (C1)",
-          "Portuguese (B1)"
-        ]
       }
+    ],
+    "crossCutting": {
+      "name": "Observability & Security",
+      "role": "Across every layer.",
+      "items": [
+        "Grafana LGTM",
+        "Prometheus",
+        "OpenTelemetry",
+        "Keycloak",
+        "OAuth 2.0",
+        "DevSecOps"
+      ]
+    },
+    "languages": [
+      "Spanish (native)",
+      "English (C1)",
+      "Portuguese (B1)"
     ]
   },
   "contact": {
