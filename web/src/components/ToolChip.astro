@@ -1,0 +1,245 @@
+---
+// One technology in the Skills diagram. When I have products for it, the chip
+// becomes a button that shows them on hover, keyboard focus or tap, each with
+// its logo and a link to its site.
+import { productsFor } from "../data/products";
+
+interface Props {
+  name: string;
+  products?: string[];
+}
+
+const { name } = Astro.props;
+const products = productsFor(Astro.props.products);
+const id = `products-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+---
+
+{
+  products.length === 0 ? (
+    <li class="chip">{name}</li>
+  ) : (
+    <li class="tool" data-tool>
+      <button
+        type="button"
+        class="chip chip-button"
+        aria-expanded="false"
+        aria-controls={id}
+        aria-describedby={id}
+      >
+        {name}
+        <span class="count" aria-hidden="true">
+          {products.length}
+        </span>
+      </button>
+      <div class="pop" id={id}>
+        <div class="card">
+          <p class="label">Products I use</p>
+          <ul>
+            {products.map((product) => (
+              <li>
+                <a href={product.url}>
+                  {product.path ? (
+                    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={product.path} />
+                    </svg>
+                  ) : (
+                    <span class="logo initial" aria-hidden="true">
+                      {product.name.charAt(0)}
+                    </span>
+                  )}
+                  {product.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
+  )
+}
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--ink);
+    background: transparent;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .chip:hover,
+  .tool.is-open .chip {
+    background: var(--gradient);
+    border-color: transparent;
+    color: var(--bg);
+  }
+
+  .chip-button {
+    cursor: pointer;
+    text-align: left;
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  }
+
+  .chip-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    color: var(--bg);
+    background: var(--accent);
+  }
+
+  .chip-button:hover .count,
+  .tool.is-open .count {
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .tool {
+    position: relative;
+  }
+
+  /* The padding bridges the gap to the chip, so the pointer can move onto
+     the card without closing it (WCAG 1.4.13, hoverable). */
+  .pop {
+    position: absolute;
+    top: 100%;
+    left: var(--shift, 0px);
+    z-index: 20;
+    padding-top: 0.4rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.25rem);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      visibility 0s linear 0.15s;
+  }
+
+  .tool:not(.is-dismissed):hover .pop,
+  .tool:not(.is-dismissed):focus-within .pop,
+  .tool.is-open .pop {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .card {
+    width: max-content;
+    min-width: 11rem;
+    max-width: min(16rem, calc(100vw - 2rem));
+    padding: 0.6rem 0.4rem 0.4rem;
+    border-radius: 0.75rem;
+    color: var(--bg);
+    background: var(--ink);
+    box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+
+  .label {
+    margin: 0 0 0.3rem;
+    padding: 0 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--bg) 72%, var(--ink));
+  }
+
+  .card ul {
+    display: grid;
+    gap: 0.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.45rem;
+    font-size: 0.875rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card a::after {
+    content: "↗" / "";
+    margin-left: auto;
+    padding-left: 0.75rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+
+  .card a:hover {
+    background: color-mix(in srgb, var(--bg) 14%, transparent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .card a:focus-visible {
+    outline: 2px solid var(--bg);
+    outline-offset: -2px;
+  }
+
+  .logo {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  .initial {
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip,
+    .pop,
+    .tool:hover .pop,
+    .tool.is-open .pop {
+      transition: none;
+    }
+
+    .pop {
+      transform: none;
+    }
+  }
+
+  @media print {
+    .count,
+    .pop {
+      display: none;
+    }
+  }
+</style>

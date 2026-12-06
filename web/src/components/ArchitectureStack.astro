@@ -3,13 +3,16 @@
 // down to the cloud, each with the tools I would pick for it. The tools that
 // span every tier sit in a rail on the right.
 import type { Tier, ToolBlock } from "../data/cv";
+import ToolChip from "./ToolChip.astro";
 
 interface Props {
   tiers: Tier[];
   crossCutting: ToolBlock[];
+  /** Products I use for a tool, keyed by the tool name. */
+  products: Record<string, string[]>;
 }
 
-const { tiers, crossCutting } = Astro.props;
+const { tiers, crossCutting, products } = Astro.props;
 ---
 
 <div class="arch" data-arch>
@@ -30,7 +33,7 @@ const { tiers, crossCutting } = Astro.props;
                 <h4>{block.name}</h4>
                 <ul aria-label={block.name}>
                   {block.tools.map((tool) => (
-                    <li>{tool}</li>
+                    <ToolChip name={tool} products={products[tool]} />
                   ))}
                 </ul>
               </div>
@@ -48,7 +51,7 @@ const { tiers, crossCutting } = Astro.props;
           <h4>{block.name}</h4>
           <ul aria-label={block.name}>
             {block.tools.map((tool) => (
-              <li>{tool}</li>
+              <ToolChip name={tool} products={products[tool]} />
             ))}
           </ul>
         </div>
@@ -75,6 +78,88 @@ const { tiers, crossCutting } = Astro.props;
     );
     observer.observe(arch);
   }
+</script>
+
+<script>
+  // Products per technology. CSS alone shows them on hover and focus. This
+  // script adds tap to open, Escape to close, keeps aria-expanded in step
+  // with what is on screen and keeps each card inside the viewport.
+  const tools = [...document.querySelectorAll<HTMLElement>("[data-tool]")];
+
+  const place = (tool: HTMLElement) => {
+    const pop = tool.querySelector<HTMLElement>(".pop");
+    if (!pop) return;
+    pop.style.setProperty("--shift", "0px");
+    const rect = pop.getBoundingClientRect();
+    const overflow = rect.right - (document.documentElement.clientWidth - 12);
+    if (overflow > 0) pop.style.setProperty("--shift", `${-overflow}px`);
+  };
+
+  const sync = (tool: HTMLElement) => {
+    const shown =
+      !tool.classList.contains("is-dismissed") &&
+      (tool.classList.contains("is-open") || tool.matches(":hover, :focus-within"));
+    if (shown) place(tool);
+    tool.querySelector("button")?.setAttribute("aria-expanded", String(shown));
+    // Focus alone previews the card. Its links join the tab order only once
+    // the button is pressed, so tabbing through the diagram stays short.
+    const open = tool.classList.contains("is-open");
+    tool.querySelectorAll("a").forEach((link) => (link.tabIndex = open ? 0 : -1));
+  };
+
+  for (const tool of tools) {
+    sync(tool);
+    const button = tool.querySelector("button");
+    if (!button) continue;
+    tool.addEventListener("pointerenter", () => sync(tool));
+    tool.addEventListener("focusin", () => sync(tool));
+    tool.addEventListener("pointerleave", () => {
+      tool.classList.remove("is-dismissed");
+      // :hover still matches during pointerleave; wait a frame.
+      requestAnimationFrame(() => sync(tool));
+    });
+    tool.addEventListener("focusout", () => {
+      requestAnimationFrame(() => {
+        if (!tool.matches(":focus-within")) {
+          tool.classList.remove("is-open", "is-dismissed");
+          sync(tool);
+        }
+      });
+    });
+    button.addEventListener("click", () => {
+      const open = !tool.classList.contains("is-open");
+      for (const other of tools) {
+        if (other !== tool) {
+          other.classList.remove("is-open");
+          sync(other);
+        }
+      }
+      tool.classList.toggle("is-open", open);
+      tool.classList.toggle("is-dismissed", !open);
+      sync(tool);
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const tool of tools) {
+      if (tool.querySelector("button")?.getAttribute("aria-expanded") !== "true") continue;
+      const hadFocus = tool.matches(":focus-within");
+      tool.classList.remove("is-open");
+      tool.classList.add("is-dismissed");
+      sync(tool);
+      if (hadFocus) tool.querySelector("button")?.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    for (const tool of tools) {
+      if (!tool.contains(event.target as Node) && tool.classList.contains("is-open")) {
+        tool.classList.remove("is-open");
+        sync(tool);
+      }
+    }
+  });
 </script>
 
 <style>
@@ -182,23 +267,6 @@ const { tiers, crossCutting } = Astro.props;
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  .block li {
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    font-size: 0.875rem;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .block li:hover {
-    background: var(--gradient);
-    border-color: transparent;
-    color: var(--bg);
   }
 
   .rail {
