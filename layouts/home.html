@@ -25,6 +25,7 @@
       <div class="entry-body">
         <h3>{{ .company }}</h3>
         <p class="entry-role">{{ .role }}</p>
+        {{ with .intro }}<p class="entry-intro">{{ . }}</p>{{ end }}
         {{ with .summary }}
         <ul class="entry-summary">
           {{ range . }}<li>{{ . }}</li>{{ end }}
@@ -64,6 +65,7 @@
       <div class="entry-body">
         <h3>{{ .school }}</h3>
         <p class="entry-role">{{ .degree }}</p>
+        {{ with .note }}<p class="entry-intro">{{ . }}</p>{{ end }}
       </div>
     </li>
     {{ end }}
@@ -73,7 +75,7 @@
 <section class="section section-contact" id="contact">
   {{ partial "section-head.html" (dict "num" "05" "label" "Contact" "headline" $cv.contact.headline) }}
   <p class="lead">{{ $cv.contact.text }}</p>
-  <p><a class="email" href="mailto:{{ $cv.email }}">{{ $cv.email }} ↗</a></p>
+  {{ with $cv.email }}<p><a class="email" href="mailto:{{ . }}">{{ . }} ↗</a></p>{{ end }}
   <ul class="links">
     {{ range $cv.contact.links }}
     <li><a href="{{ .url }}" rel="me noopener">{{ .label }} ↗</a></li>

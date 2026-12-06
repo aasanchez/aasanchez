@@ -4,7 +4,7 @@ One-page CV site, built with [Hugo](https://gohugo.io/) and hosted on GitHub Pag
 
 ## Edit the content
 
-All CV content is in `data/cv.yaml`. Replace every `PLACEHOLDER` value before you publish.
+All CV content is in `data/cv.yaml`. The content comes from the master CV in the jobapplications repository.
 
 ## Run locally
 
