@@ -12,13 +12,6 @@ export interface Role {
   tags?: string[];
 }
 
-export interface EducationItem {
-  school: string;
-  degree: string;
-  period: string;
-  note?: string;
-}
-
 export interface CV {
   name: string;
   role: string;
@@ -30,7 +23,6 @@ export interface CV {
   about: { headline: string; text: string };
   experience: { headline: string; items: Role[] };
   skills: { headline: string; groups: { name: string; items: string[] }[] };
-  education: { headline: string; items: EducationItem[] };
   contact: { headline: string; text: string; links: { label: string; url: string }[] };
 }
 
@@ -243,27 +235,6 @@ export const cv: CV = {
           "English (C1)",
           "Portuguese (B1)"
         ]
-      }
-    ]
-  },
-  "education": {
-    "headline": "Education and *recognition*.",
-    "items": [
-      {
-        "school": "Universidad Yacambú",
-        "degree": "Electronic and Computer Engineering, Computer Sciences",
-        "period": "2006 – 2012"
-      },
-      {
-        "school": "Engineering Competition of the Bolivarian Army",
-        "degree": "Second place, with the Universidad Yacambu team",
-        "period": "2011",
-        "note": "Built the first RPG-7V1 simulator for the Venezuelan Army."
-      },
-      {
-        "school": "PHP Venezuela",
-        "degree": "Founding member, volunteer",
-        "period": "2004 – Present"
       }
     ]
   },

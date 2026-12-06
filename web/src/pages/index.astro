@@ -76,28 +76,9 @@ import portrait from "../assets/alexis-sanchez.jpg";
     </div>
   </section>
 
-  <section class="section" id="education">
-    <SectionHead num="04" label="Education" headline={cv.education.headline} />
-    <ol class="entries">
-      {
-        cv.education.items.map((item) => (
-          <li class="entry">
-            <div class="entry-meta">
-              <span>{item.period}</span>
-            </div>
-            <div class="entry-body">
-              <h3>{item.school}</h3>
-              <p class="entry-role">{item.degree}</p>
-              {item.note && <p class="entry-intro">{item.note}</p>}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
 
   <section class="section section-contact" id="contact">
-    <SectionHead num="05" label="Contact" headline={cv.contact.headline} />
+    <SectionHead num="04" label="Contact" headline={cv.contact.headline} />
     <p class="lead">{cv.contact.text}</p>
     {
       cv.email && (
