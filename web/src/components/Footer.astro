@@ -1,0 +1,9 @@
+---
+import { cv } from "../data/cv";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>© {year} {cv.name}</p>
+  <p>{cv.location}</p>
+</footer>
