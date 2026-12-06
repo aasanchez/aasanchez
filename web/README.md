@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:4321/aasanchez/>.
+Open <http://localhost:4321>.
 
 `npm run build` type-checks the project and builds the static site into `dist/`.
 
@@ -28,7 +28,7 @@ The site also publishes `rss.xml` and a sitemap.
 
 ## Address
 
-The site is served at <https://aasanchez.github.io/aasanchez/>. `SITE` and `BASE` in `astro.config.mjs` set this address; the comment there lists the steps to move to `aasanchez.me`. Use `withBase()` from `src/lib/url.ts` for every internal link, so links keep working at either address.
+The site is served at <https://aasanchez.me>. `SITE` and `BASE` in `astro.config.mjs` set this address; the comment there lists the steps to serve it from the GitHub Pages address instead. Use `withBase()` from `src/lib/url.ts` for every internal link, so links keep working at either address.
 
 ## Deploy
 
