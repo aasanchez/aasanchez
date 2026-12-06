@@ -2,8 +2,8 @@
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import SectionHead from "../components/SectionHead.astro";
-import Tags from "../components/Tags.astro";
 import ExperienceRoad from "../components/ExperienceRoad.astro";
+import ArchitectureStack from "../components/ArchitectureStack.astro";
 import { cv } from "../data/cv";
 import { accent } from "../lib/accent";
 import portrait from "../assets/alexis-sanchez.jpg";
@@ -43,40 +43,21 @@ import portrait from "../assets/alexis-sanchez.jpg";
 
   <section class="section" id="skills">
     <SectionHead num="03" label="Skills" headline={cv.skills.headline} />
-    <div class="platform">
-      <ol class="platform-layers" aria-label="Skills by platform layer, top to bottom">
-        {
-          cv.skills.layers.map((layer, i) => {
-            const level = cv.skills.layers.length - i;
-            return (
-              <li class="layer" style={`--level: ${level}`}>
-                <span class="layer-level" aria-hidden="true">
-                  L{level}
-                </span>
-                <div class="layer-head">
-                  <h3>{layer.name}</h3>
-                  <p>{layer.role}</p>
-                </div>
-                <Tags items={layer.items} label={layer.name} />
-              </li>
-            );
-          })
-        }
-      </ol>
-      <aside class="platform-rail" aria-label={cv.skills.crossCutting.name}>
-        <div class="rail-head">
-          <h3>{cv.skills.crossCutting.name}</h3>
-          <p>{cv.skills.crossCutting.role}</p>
-        </div>
-        <ul class="rail-items">
-          {cv.skills.crossCutting.items.map((item) => <li>{item}</li>)}
-        </ul>
-      </aside>
-    </div>
-    <p class="spoken">
-      <span>Languages</span>
-      {cv.skills.languages.join(" · ")}
-    </p>
+    <ArchitectureStack tiers={cv.skills.tiers} crossCutting={cv.skills.crossCutting} />
+    <dl class="also">
+      <div>
+        <dt>Leadership</dt>
+        <dd>{cv.skills.leadership.join(" · ")}</dd>
+      </div>
+      <div>
+        <dt>Compliance</dt>
+        <dd>{cv.skills.compliance.join(" · ")}</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>{cv.skills.languages.join(" · ")}</dd>
+      </div>
+    </dl>
   </section>
 
 

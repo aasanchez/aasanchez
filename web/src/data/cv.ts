@@ -12,10 +12,16 @@ export interface Role {
   tags?: string[];
 }
 
-export interface SkillLayer {
+export interface ToolBlock {
+  name: string;
+  tools: string[];
+}
+
+/** One tier of the architecture, with the tools I pick for it. */
+export interface Tier {
   name: string;
   role: string;
-  items: string[];
+  blocks: ToolBlock[];
 }
 
 export interface CV {
@@ -28,12 +34,14 @@ export interface CV {
   /** Separate paragraphs with a blank line (\n\n). */
   about: { headline: string; text: string };
   experience: { headline: string; items: Role[] };
-  /** Platform layers, listed top (closest to the business) to bottom (foundation). */
+  /** Architecture tiers, listed from the user (top) down to the cloud (bottom). */
   skills: {
     headline: string;
-    layers: SkillLayer[];
-    /** Practices that run through every layer. */
-    crossCutting: SkillLayer;
+    tiers: Tier[];
+    /** Tools that run through every tier. */
+    crossCutting: ToolBlock[];
+    leadership: string[];
+    compliance: string[];
     languages: string[];
   };
   contact: { headline: string; text: string; links: { label: string; url: string }[] };
@@ -171,89 +179,179 @@ export const cv: CV = {
     ]
   },
   "skills": {
-    "headline": "What I *work with*.",
-    "layers": [
+    "headline": "What I *build with*.",
+    "tiers": [
       {
-        "name": "Leadership",
-        "role": "Strategy, roadmaps and the teams that deliver them.",
-        "items": [
-          "Engineering strategy",
-          "Technology roadmaps",
-          "Platform modernisation",
-          "Delivery governance",
-          "Workforce planning"
+        "name": "Client",
+        "role": "What users see and touch.",
+        "blocks": [
+          {
+            "name": "Web",
+            "tools": [
+              "React",
+              "TypeScript",
+              "Server-side rendering"
+            ]
+          }
         ]
       },
       {
-        "name": "AI & LLM",
-        "role": "AI built into how teams plan, build and operate.",
-        "items": [
-          "RAG",
-          "Agents with human review",
-          "pgVector",
-          "LangChain",
-          "LangGraph"
+        "name": "Edge",
+        "role": "How requests get in, and who is allowed.",
+        "blocks": [
+          {
+            "name": "Identity",
+            "tools": [
+              "OAuth 2.0",
+              "OIDC",
+              "Single sign-on"
+            ]
+          },
+          {
+            "name": "APIs",
+            "tools": [
+              "REST",
+              "gRPC",
+              "API gateways"
+            ]
+          }
         ]
       },
       {
-        "name": "Frontend",
-        "role": "Interfaces for products and internal tools.",
-        "items": [
-          "React",
-          "Next.js",
-          "TypeScript"
-        ]
-      },
-      {
-        "name": "Backend",
-        "role": "Services and APIs that carry the business.",
-        "items": [
-          "Go",
-          "Python",
-          "Java",
-          "Node.js",
-          "PHP",
-          "REST",
-          "gRPC",
-          "Microservices"
+        "name": "Services",
+        "role": "Where the business logic lives.",
+        "blocks": [
+          {
+            "name": "Languages",
+            "tools": [
+              "Go",
+              "PHP",
+              "Python",
+              "Java",
+              "Node.js",
+              "Perl",
+              "Lua"
+            ]
+          },
+          {
+            "name": "AI",
+            "tools": [
+              "RAG",
+              "LLM routing",
+              "Vector search",
+              "Agents with human review"
+            ]
+          }
         ]
       },
       {
         "name": "Data",
-        "role": "Storage, streams and search.",
-        "items": [
-          "PostgreSQL",
-          "Redis",
-          "Kafka",
-          "Elasticsearch"
+        "role": "State, messages and search.",
+        "blocks": [
+          {
+            "name": "Storage",
+            "tools": [
+              "Relational databases",
+              "Vector databases",
+              "Caching"
+            ]
+          },
+          {
+            "name": "Messaging",
+            "tools": [
+              "Message queues",
+              "Event streaming"
+            ]
+          },
+          {
+            "name": "Search",
+            "tools": [
+              "Full-text search"
+            ]
+          }
         ]
       },
       {
-        "name": "Cloud & DevOps",
-        "role": "The infrastructure and pipelines everything runs on.",
-        "items": [
-          "AWS",
-          "Azure",
-          "GCP",
-          "Kubernetes",
-          "Terraform",
-          "Helm",
-          "GitLab CI/CD"
+        "name": "Platform",
+        "role": "How code ships and runs.",
+        "blocks": [
+          {
+            "name": "Runtime",
+            "tools": [
+              "Containers",
+              "Kubernetes"
+            ]
+          },
+          {
+            "name": "Delivery",
+            "tools": [
+              "CI/CD",
+              "GitOps",
+              "Infrastructure as code"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cloud",
+        "role": "Where it all runs.",
+        "blocks": [
+          {
+            "name": "Providers",
+            "tools": [
+              "AWS",
+              "Azure",
+              "GCP"
+            ]
+          }
         ]
       }
     ],
-    "crossCutting": {
-      "name": "Observability & Security",
-      "role": "Across every layer.",
-      "items": [
-        "Grafana LGTM",
-        "Prometheus",
-        "OpenTelemetry",
-        "Keycloak",
-        "OAuth 2.0",
-        "DevSecOps"
-      ]
-    },
+    "crossCutting": [
+      {
+        "name": "Observability",
+        "tools": [
+          "Metrics",
+          "Logs",
+          "Tracing",
+          "Alerting",
+          "OpenTelemetry"
+        ]
+      },
+      {
+        "name": "Security",
+        "tools": [
+          "Secrets management",
+          "Container and IaC scanning",
+          "Vulnerability management",
+          "Threat modelling",
+          "Penetration testing",
+          "SIEM and detection",
+          "EDR / XDR",
+          "Incident response",
+          "MITRE ATT&CK"
+        ]
+      }
+    ],
+    "leadership": [
+      "Engineering strategy",
+      "Technology roadmaps",
+      "Platform modernisation",
+      "Delivery governance",
+      "Workforce planning"
+    ],
+    "compliance": [
+      "NIST",
+      "ISO 27001",
+      "SOC 2",
+      "CIS Controls",
+      "Risk registers",
+      "GDPR",
+      "PCI DSS",
+      "HIPAA",
+      "SOX",
+      "iGaming regulation"
+    ],
     "languages": [
       "Spanish (native)",
       "English (C1)",
