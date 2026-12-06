@@ -43,7 +43,11 @@ import portrait from "../assets/alexis-sanchez.jpg";
 
   <section class="section" id="skills">
     <SectionHead num="03" label="Skills" headline={cv.skills.headline} />
-    <ArchitectureStack tiers={cv.skills.tiers} crossCutting={cv.skills.crossCutting} />
+    <ArchitectureStack
+      tiers={cv.skills.tiers}
+      crossCutting={cv.skills.crossCutting}
+      products={cv.skills.products}
+    />
     <dl class="also">
       <div>
         <dt>Leadership</dt>

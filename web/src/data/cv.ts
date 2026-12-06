@@ -40,6 +40,8 @@ export interface CV {
     tiers: Tier[];
     /** Tools that run through every tier. */
     crossCutting: ToolBlock[];
+    /** Products I use for a technology, keyed by the tool name shown above. */
+    products: Record<string, string[]>;
     leadership: string[];
     compliance: string[];
     languages: string[];
@@ -335,6 +337,36 @@ export const cv: CV = {
         ]
       }
     ],
+    "products": {
+      "React": ["Next.js"],
+      "OAuth 2.0": ["Keycloak"],
+      "OIDC": ["Keycloak"],
+      "Single sign-on": ["Keycloak"],
+      "PHP": ["Laravel", "Symfony"],
+      "Python": ["FastAPI"],
+      "RAG": ["LangChain", "LangGraph"],
+      "LLM routing": ["OpenRouter"],
+      "Vector search": ["pgVector"],
+      "Agents with human review": ["LangGraph"],
+      "Relational databases": ["PostgreSQL", "MySQL"],
+      "Vector databases": ["pgVector"],
+      "Caching": ["Redis"],
+      "Message queues": ["RabbitMQ"],
+      "Event streaming": ["Kafka"],
+      "Full-text search": ["Elasticsearch"],
+      "Containers": ["Docker"],
+      "Kubernetes": ["Helm", "Amazon EKS"],
+      "CI/CD": ["GitHub Actions", "GitLab CI"],
+      "GitOps": ["Argo CD", "Flux"],
+      "Infrastructure as code": ["Terraform", "Pulumi", "CloudFormation", "Ansible"],
+      "Metrics": ["Prometheus", "Grafana", "Datadog", "New Relic"],
+      "Logs": ["ELK", "Loki", "Fluent Bit"],
+      "Tracing": ["Tempo", "Datadog", "New Relic"],
+      "Alerting": ["Grafana", "PagerDuty"],
+      "Secrets management": ["HashiCorp Vault"],
+      "Container and IaC scanning": ["Trivy", "Checkov"],
+      "SIEM and detection": ["Splunk", "Microsoft Sentinel"]
+    },
     "leadership": [
       "Engineering strategy",
       "Technology roadmaps",
