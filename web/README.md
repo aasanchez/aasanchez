@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:4321>.
+Open <http://localhost:4321/aasanchez/>.
 
 `npm run build` type-checks the project and builds the static site into `dist/`.
 
@@ -24,7 +24,11 @@ All CV content is in `src/data/cv.ts`. In headlines, `*text*` renders in the ita
 
 Add a Markdown or MDX file to `src/content/blog/`. See `src/content/blog/README.txt` for the front matter. The Blog link appears in the menu once the first published post exists. Posts with `draft: true` are not built.
 
-The site also publishes `/rss.xml` and a sitemap.
+The site also publishes `rss.xml` and a sitemap.
+
+## Address
+
+The site is served at <https://aasanchez.github.io/aasanchez/>. `SITE` and `BASE` in `astro.config.mjs` set this address; the comment there lists the steps to move to `aasanchez.me`. Use `withBase()` from `src/lib/url.ts` for every internal link, so links keep working at either address.
 
 ## Deploy
 

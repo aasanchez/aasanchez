@@ -1,21 +1,22 @@
 ---
 import { cv } from "../data/cv";
 import { getPosts } from "../lib/posts";
+import { withBase } from "../lib/url";
 
 const hasPosts = (await getPosts()).length > 0;
 const links = [
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#education", label: "Education" },
-  ...(hasPosts ? [{ href: "/blog/", label: "Blog" }] : []),
+  { href: withBase("/#about"), label: "About" },
+  { href: withBase("/#experience"), label: "Experience" },
+  { href: withBase("/#skills"), label: "Skills" },
+  { href: withBase("/#education"), label: "Education" },
+  ...(hasPosts ? [{ href: withBase("/blog/"), label: "Blog" }] : []),
 ];
 ---
 
 <header class="site-header">
-  <a class="brand" href="/">{cv.name}</a>
+  <a class="brand" href={withBase("/")}>{cv.name}</a>
   <nav aria-label="Main">
     {links.map(({ href, label }) => <a href={href}>{label}</a>)}
-    <a class="nav-cta" href="/#contact">Contact ↗</a>
+    <a class="nav-cta" href={withBase("/#contact")}>Contact ↗</a>
   </nav>
 </header>
