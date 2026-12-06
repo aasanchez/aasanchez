@@ -1,25 +1,33 @@
-/* Palette: warm paper, deep green ink, terracotta accent. */
+/* Palette: clean neutrals with a blue-to-cyan gradient accent.
+   Every accent stop keeps at least 4.5:1 contrast on the background (WCAG AA). */
 :root {
   color-scheme: light dark;
-  --bg: #f4efe6;
-  --surface: #ebe4d7;
-  --ink: #14201c;
-  --muted: #5b6b63;
-  --line: #d6ccbb;
-  --accent: #b4532a;
-  --max: 64rem;
-  --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --bg: #ffffff;
+  --surface: #f6f6f7;
+  --ink: #0d0d0f;
+  --muted: #64646b;
+  --line: #e6e6e9;
+  --accent: #1d4ed8;
+  --accent-2: #0369a1;
+  --accent-3: #0e7490;
+  --gradient: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+  --glow: 0.35;
+  --max: 68rem;
+  --sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14201c;
-    --surface: #1b2a25;
-    --ink: #ece6da;
-    --muted: #9aa89f;
-    --line: #2d3d37;
-    --accent: #e08a5c;
+    --bg: #0b0b0c;
+    --surface: #151517;
+    --ink: #ededef;
+    --muted: #8e8e96;
+    --line: #26262b;
+    --accent: #60a5fa;
+    --accent-2: #38bdf8;
+    --accent-3: #22d3ee;
+    --glow: 0.55;
   }
 }
 
@@ -101,10 +109,9 @@ a:focus-visible {
 .site-header nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 .site-header nav a {
@@ -123,6 +130,8 @@ main {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   min-height: 80vh;
   display: flex;
   flex-wrap: wrap-reverse;
@@ -130,6 +139,22 @@ main {
   justify-content: space-between;
   gap: 2rem 3rem;
   padding: 4rem 0;
+}
+
+/* Soft gradient glow behind the hero. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 5% -20% auto 30%;
+  height: 70%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 50% at 30% 40%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 65% 35%, color-mix(in srgb, var(--accent-2) 40%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 55% 75%, color-mix(in srgb, var(--accent-3) 35%, transparent), transparent 70%);
+  filter: blur(40px);
+  opacity: var(--glow);
+  pointer-events: none;
 }
 
 .hero-text {
@@ -140,14 +165,16 @@ main {
 }
 
 .portrait {
+  position: relative;
   display: block;
   width: clamp(9rem, 22vw, 15rem);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-  border: 4px solid var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
+  border: 2px solid transparent;
+  background: var(--gradient) border-box;
+  box-shadow: 0 20px 80px -20px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .section {
@@ -161,8 +188,9 @@ main {
 
 .eyebrow {
   margin: 0 0 1rem;
+  font-family: var(--mono);
   font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -170,7 +198,7 @@ main {
 .headline {
   margin: 0 0 2rem;
   font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.035em;
   max-width: 22ch;
@@ -185,11 +213,11 @@ main {
 }
 
 .headline em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--accent);
+  font-style: normal;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .lead {
@@ -203,10 +231,20 @@ main {
 }
 
 .text-link {
-  margin-top: 1.5rem;
-  font-size: 0.8125rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin-top: 1.75rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--bg);
+  opacity: 0.85;
 }
 
 /* Tags, separated by dots */
@@ -216,8 +254,9 @@ main {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--muted);
 }
