@@ -1,0 +1,300 @@
+---
+// Experience as a winding road: two roles per row, the line turns at the end
+// of each row and comes back the other way. Rows draw in as they scroll into view.
+import type { Role } from "../data/cv";
+import Tags from "./Tags.astro";
+
+interface Props {
+  items: Role[];
+}
+
+const { items } = Astro.props;
+
+const rows: Role[][] = [];
+for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
+
+const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? "";
+---
+
+<ol class="road" data-road>
+  {
+    rows.map((row, r) => (
+      <li class:list={["road-row", r % 2 ? "is-reverse" : "", r === rows.length - 1 ? "is-last" : ""]}>
+        <ol class="road-stops">
+          {row.map((job, i) => (
+            <li class="stop" style={`--tone: var(--tone-${(r * 2 + i) % 3}); --delay: ${i * 180}ms`}>
+              <span class="stop-year">{startYear(job.period)}</span>
+              <span class="stop-dot" aria-hidden="true" />
+              <article class="stop-card" tabindex="0">
+                <p class="stop-period">
+                  {job.period}
+                  {job.location && <> · {job.location}</>}
+                </p>
+                <h3>{job.company}</h3>
+                <p class="stop-role">{job.role}</p>
+                {job.intro && <p class="stop-intro">{job.intro}</p>}
+                <Tags items={job.tags} />
+              </article>
+            </li>
+          ))}
+        </ol>
+      </li>
+    ))
+  }
+</ol>
+
+<script>
+  // Reveal each row as it enters the viewport. Without JavaScript, or with
+  // reduced motion, everything is visible from the start.
+  const road = document.querySelector<HTMLElement>("[data-road]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (road && !reduce && "IntersectionObserver" in window) {
+    road.classList.add("is-animated");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    road.querySelectorAll(".road-row").forEach((row) => observer.observe(row));
+  }
+</script>
+
+<style>
+  .road {
+    --turn: 3.5rem;
+    --stroke: 3px;
+    --track: color-mix(in srgb, var(--ink) 30%, transparent);
+    --tone-0: var(--accent);
+    --tone-1: #2f6b55;
+    --tone-2: #a77a1c;
+    list-style: none;
+    margin: 0;
+    padding: 2.5rem 0 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .road {
+      --tone-1: #7fbf9f;
+      --tone-2: #e0b458;
+    }
+  }
+
+  .road-row {
+    position: relative;
+    padding: 0 var(--turn) 3.5rem;
+  }
+
+  /* The straight stretch along the top of each row. */
+  .road-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--turn);
+    right: var(--turn);
+    border-top: var(--stroke) solid var(--track);
+    transform-origin: left;
+    transition: transform 0.9s ease;
+  }
+
+  .road-row:first-child::before {
+    left: 0;
+  }
+
+  .road-row.is-last::before {
+    right: var(--turn);
+  }
+
+  .road-row.is-reverse::before {
+    transform-origin: right;
+  }
+
+  .road-row.is-reverse.is-last::before {
+    left: 0;
+  }
+
+  /* The U-turn that leads down to the next row. */
+  .road-row:not(.is-last)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--turn);
+    height: calc(100% + var(--stroke));
+    border: var(--stroke) solid var(--track);
+    border-left: 0;
+    border-radius: 0 var(--turn) var(--turn) 0;
+    transition: opacity 0.4s ease 0.8s;
+  }
+
+  .road-row.is-reverse:not(.is-last)::after {
+    right: auto;
+    left: 0;
+    border-left: var(--stroke) solid var(--track);
+    border-right: 0;
+    border-radius: var(--turn) 0 0 var(--turn);
+  }
+
+  .road-stops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .is-reverse .road-stops {
+    direction: rtl;
+  }
+
+  .stop {
+    position: relative;
+    direction: ltr;
+    padding-top: 1.75rem;
+    transition:
+      opacity 0.6s ease var(--delay),
+      transform 0.6s ease var(--delay);
+  }
+
+  .stop-year {
+    position: absolute;
+    top: -2.1rem;
+    left: 0;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--tone);
+  }
+
+  .stop-dot {
+    position: absolute;
+    top: calc(-0.75rem + var(--stroke) / 2);
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: var(--stroke) solid var(--tone);
+    border-radius: 50%;
+    background: var(--bg);
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .stop-card {
+    padding: 1rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    outline: none;
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .stop:hover .stop-card,
+  .stop-card:focus-visible {
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+    transform: translateY(-4px);
+  }
+
+  .stop:hover .stop-dot,
+  .stop:focus-within .stop-dot {
+    background: var(--tone);
+    transform: scale(1.25);
+  }
+
+  .stop-period {
+    margin: 0 0 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .stop-card h3 {
+    margin: 0;
+    font-size: 1.375rem;
+    color: var(--tone);
+  }
+
+  .stop-role {
+    margin: 0.15rem 0 0.6rem;
+    font-weight: 600;
+  }
+
+  .stop-intro {
+    margin: 0 0 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Scroll-in animation, only when the script has switched it on. */
+  .is-animated .road-row:not(.is-visible)::before {
+    transform: scaleX(0);
+  }
+
+  .is-animated .road-row:not(.is-visible)::after {
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .is-animated .road-row:not(.is-visible) .stop {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  /* Narrow screens: one stop per row on a straight line down the left. */
+  @media (max-width: 48rem) {
+    .road {
+      padding: 0 0 0 0.75rem;
+    }
+
+    .road-row,
+    .road-row.is-reverse {
+      padding: 0 0 0 2.25rem;
+      border-left: var(--stroke) solid var(--track);
+    }
+
+    .road-row::before,
+    .road-row:not(.is-last)::after {
+      display: none;
+    }
+
+    .road-stops,
+    .is-reverse .road-stops {
+      grid-template-columns: 1fr;
+      direction: ltr;
+      gap: 0;
+      padding-bottom: 1rem;
+    }
+
+    .stop {
+      padding: 0 0 1.5rem;
+    }
+
+    .stop-year {
+      position: static;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .stop-dot {
+      top: 0.1rem;
+      left: calc(-2.25rem - 0.75rem - var(--stroke) / 2);
+    }
+
+    .stop-card {
+      padding: 0;
+    }
+
+    .stop:hover .stop-card,
+    .stop-card:focus-visible {
+      background: none;
+      transform: none;
+    }
+  }
+</style>
