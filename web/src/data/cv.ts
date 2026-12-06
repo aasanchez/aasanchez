@@ -188,9 +188,11 @@ export const cv: CV = {
           {
             "name": "Web",
             "tools": [
-              "React",
               "TypeScript",
-              "Server-side rendering"
+                "React",
+                "Svelte",
+                "Astro",
+                "Server-side rendering"
             ]
           }
         ]
