@@ -1,3 +1,12 @@
-/public/
-/resources/_gen/
-.hugo_build.lock
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs and local files
+npm-debug.log*
+.env
+.env.*
+.DS_Store

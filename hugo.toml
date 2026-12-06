@@ -1,7 +1,0 @@
-baseURL = "https://aasanchez.me/"
-locale = "en"
-title = "Alexis Sánchez"
-disableKinds = ["section", "taxonomy", "term", "rss"]
-
-[params]
-  description = "CV of Alexis Sánchez, software engineer."
