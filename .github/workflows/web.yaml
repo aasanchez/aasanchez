@@ -1,0 +1,53 @@
+name: Build and deploy personal site
+
+# The personal site lives in web/. Only changes there, or to this file,
+# trigger a build, so the metrics updates on master do not redeploy it.
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yaml"
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Installs dependencies from package-lock.json, runs `npm run build`
+      # (astro check + astro build) and uploads dist/ as the Pages artifact.
+      - name: Install, check and build
+        uses: withastro/action@v6
+        with:
+          path: web
+          node-version: 24
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

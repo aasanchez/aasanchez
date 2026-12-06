@@ -1,0 +1,14 @@
+---
+import { accent } from "../lib/accent";
+
+interface Props {
+  num: string;
+  label: string;
+  headline: string;
+}
+
+const { num, label, headline } = Astro.props;
+---
+
+<p class="eyebrow"><span class="eyebrow-num">{num}</span> / {label}</p>
+<h2 class="headline" set:html={accent(headline)} />

@@ -1,0 +1,21 @@
+---
+import { cv } from "../data/cv";
+import { getPosts } from "../lib/posts";
+
+const hasPosts = (await getPosts()).length > 0;
+const links = [
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#education", label: "Education" },
+  ...(hasPosts ? [{ href: "/blog/", label: "Blog" }] : []),
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="/">{cv.name}</a>
+  <nav aria-label="Main">
+    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    <a class="nav-cta" href="/#contact">Contact ↗</a>
+  </nav>
+</header>
