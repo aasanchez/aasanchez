@@ -71,19 +71,13 @@ const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? "";
     --stroke: 3px;
     --track: color-mix(in srgb, var(--ink) 30%, transparent);
     --tone-0: var(--accent);
-    --tone-1: #2f6b55;
-    --tone-2: #a77a1c;
+    --tone-1: var(--accent-2);
+    --tone-2: var(--accent-3);
     list-style: none;
     margin: 0;
     padding: 2.5rem 0 0;
   }
 
-  @media (prefers-color-scheme: dark) {
-    .road {
-      --tone-1: #7fbf9f;
-      --tone-2: #e0b458;
-    }
-  }
 
   .road-row {
     position: relative;
