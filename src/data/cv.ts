@@ -40,7 +40,7 @@ export const cv: CV = {
   "email": "",
   "hero": {
     "headline": "I lead engineering teams that build *reliable* platforms.",
-    "intro": "I have led the engineering teams of iGaming, EV charging and payroll platforms for more than ten years, most recently the B2B game aggregation platform of QTech Games."
+    "intro": "I have led the engineering teams of iGaming, EV charging and payroll platforms for more than 20 years, most recently the B2B game aggregation platform of QTech Games."
   },
   "about": {
     "headline": "Engineering strategy, *hands on* the code.",
