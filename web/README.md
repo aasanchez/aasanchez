@@ -7,6 +7,7 @@ Personal CV site and blog, built with [Astro](https://astro.build/) and hosted o
 Requires Node.js 22.23 or later.
 
 ```sh
+cd web
 npm install
 npm run dev
 ```
@@ -27,4 +28,4 @@ The site also publishes `/rss.xml` and a sitemap.
 
 ## Deploy
 
-Every push to `master` builds the site and deploys it to GitHub Pages. Pull requests build the site but do not deploy it. The workflow is in `.github/workflows/deploy.yaml`.
+Every push to `master` builds the site and deploys it to GitHub Pages. Pull requests build the site but do not deploy it. The workflow is in `.github/workflows/web.yaml` at the repository root. It runs only when files in `web/` change.

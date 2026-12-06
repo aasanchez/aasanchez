@@ -1,10 +1,18 @@
-name: Build and deploy site
+name: Build and deploy personal site
 
+# The personal site lives in web/. Only changes there, or to this file,
+# trigger a build, so the metrics updates on master do not redeploy it.
 on:
   push:
     branches:
       - master
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yaml"
   pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yaml"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +34,7 @@ jobs:
       - name: Install, check and build
         uses: withastro/action@v6
         with:
+          path: web
           node-version: 24
 
   deploy:
