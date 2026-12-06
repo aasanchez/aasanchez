@@ -1,7 +1,4 @@
 ---
 title: "Alexis Sánchez"
 ---
-
-I am a software engineer.
-
-<!-- Placeholder text. Replace with your own introduction. -->
+<!-- The home page content comes from data/cv.yaml. -->

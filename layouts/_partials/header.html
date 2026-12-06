@@ -1,6 +1,10 @@
-<header>
-  <nav>
-    <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-    {{ with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+<header class="site-header">
+  <a class="brand" href="#top">{{ site.Data.cv.name }}</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a class="nav-cta" href="#contact">Contact ↗</a>
   </nav>
 </header>

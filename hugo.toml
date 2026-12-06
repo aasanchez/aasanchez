@@ -1,10 +1,7 @@
 baseURL = "https://aasanchez.me/"
 languageCode = "en"
 title = "Alexis Sánchez"
+disableKinds = ["section", "taxonomy", "term", "rss"]
 
 [params]
-  description = "Personal website of Alexis Sánchez, software engineer."
-  github = "https://github.com/aasanchez"
-
-[markup.goldmark.renderer]
-  unsafe = false
+  description = "CV of Alexis Sánchez, software engineer."

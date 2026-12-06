@@ -1,6 +1,4 @@
-<footer>
-  <p>
-    © {{ now.Year }} {{ site.Title }}
-    {{ with site.Params.github }} · <a href="{{ . }}">GitHub</a>{{ end }}
-  </p>
+<footer class="site-footer">
+  <p>© {{ now.Year }} {{ site.Data.cv.name }}</p>
+  <p>{{ site.Data.cv.location }}</p>
 </footer>

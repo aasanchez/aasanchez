@@ -1,6 +1,10 @@
 # aasanchez.me
 
-Personal website, built with [Hugo](https://gohugo.io/) and hosted on GitHub Pages.
+One-page CV site, built with [Hugo](https://gohugo.io/) and hosted on GitHub Pages.
+
+## Edit the content
+
+All CV content is in `data/cv.yaml`. Replace every `PLACEHOLDER` value before you publish.
 
 ## Run locally
 

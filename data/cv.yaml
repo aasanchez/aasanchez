@@ -1,0 +1,65 @@
+# All CV content lives in this file.
+# Text marked PLACEHOLDER must be replaced before publishing.
+# In headline fields, *text* renders in the italic accent style.
+
+name: "Alexis Sánchez"
+role: "Software Engineer"
+location: "PLACEHOLDER City, Country"
+email: "PLACEHOLDER@example.com"
+
+hero:
+  headline: "I build *reliable* software and the platforms it runs on."
+  intro: >-
+    PLACEHOLDER. Two or three sentences about what you do, who you do it
+    for, and what you are good at.
+
+about:
+  headline: "Engineer by trade, *builder* by habit."
+  text: >-
+    PLACEHOLDER. A short paragraph about your background, the kind of
+    problems you like to solve, and how you work.
+
+experience:
+  headline: "Where I have *worked*."
+  items:
+    - company: "PLACEHOLDER Company"
+      role: "Senior Software Engineer"
+      period: "2022 – Present"
+      location: "Remote"
+      summary:
+        - "PLACEHOLDER. One result you delivered, with a number if you have one."
+        - "PLACEHOLDER. A second result."
+      tags: ["Go", "Kubernetes", "AWS"]
+    - company: "PLACEHOLDER Company"
+      role: "Software Engineer"
+      period: "2018 – 2022"
+      location: "PLACEHOLDER City"
+      summary:
+        - "PLACEHOLDER. One result you delivered."
+      tags: ["Terraform", "CI/CD"]
+
+skills:
+  headline: "What I *work with*."
+  groups:
+    - name: "Languages"
+      items: ["PLACEHOLDER", "Go", "Python", "Bash"]
+    - name: "Infrastructure"
+      items: ["PLACEHOLDER", "AWS", "Terraform", "Kubernetes"]
+    - name: "Practices"
+      items: ["PLACEHOLDER", "CI/CD", "Observability", "Code review"]
+
+education:
+  headline: "Where I *learned*."
+  items:
+    - school: "PLACEHOLDER University"
+      degree: "PLACEHOLDER Degree"
+      period: "2010 – 2015"
+
+contact:
+  headline: "Let's *talk*."
+  text: "PLACEHOLDER. One line on what kind of work or conversation you are open to."
+  links:
+    - label: "GitHub"
+      url: "https://github.com/aasanchez"
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/in/PLACEHOLDER"
