@@ -11,9 +11,18 @@ import { withBase } from "../lib/url";
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search engines (for test pages). */
+  noindex?: boolean;
+  /** Show the cookie notice. Off on pages whose content contradicts it. */
+  notice?: boolean;
 }
 
-const { title, description = `${cv.name}, ${cv.role.toLowerCase()} in ${cv.location}.` } = Astro.props;
+const {
+  title,
+  description = `${cv.name}, ${cv.role.toLowerCase()} in ${cv.location}.`,
+  noindex = false,
+  notice = true,
+} = Astro.props;
 const pageTitle = title ? `${title} · ${cv.name}` : `${cv.name} · ${cv.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -26,6 +35,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${cv.name} · Blog`} href={withBase("/rss.xml")} />
     <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
@@ -43,6 +53,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
-    <CookieNotice />
+    {notice && <CookieNotice />}
   </body>
 </html>

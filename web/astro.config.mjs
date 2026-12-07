@@ -15,5 +15,6 @@ const BASE = "/";
 export default defineConfig({
   site: SITE,
   base: BASE,
-  integrations: [mdx(), sitemap()],
+  // Test pages under /lab/ stay out of the sitemap.
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/lab/") })],
 });
