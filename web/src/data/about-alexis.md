@@ -30,8 +30,8 @@ Cleaned from Alexis's private experience base: job applications, interview notes
 - Game Lounge: "I led the software engineering teams of an iGaming affiliate company (internal administration portal, casino comparison and SEO media sites), reporting to the CTO."
 - RoundTable: "I led the front-end teams of a casino platform company that sold white-label and turnkey solutions, reporting to the Chief Architect."
 - FPO Gambling: "I led the engineering department of a casino operator in Malta, with 40 engineers and five direct reports, reporting to the founder."
-- Universidad Yacambu: "Part-time, I taught microcontroller, electronics and embedded programming courses to more than 100 students a year."
-- Corpoclic: "Part-time, I led the development team of two operator-run casino brands, JuegaEnLinea and GameBet, with five developers, reporting to the CTO."
+- Universidad Yacambu: "Part-time, in the evenings, I taught microcontroller, electronics and embedded programming courses to more than 100 students a year."
+- Corpoclic: "Full-time, I led the development team of two operator-run casino brands, JuegaEnLinea and GameBet, with five developers, reporting to the CTO."
 - Disproweb: "I led the development team of a company that built websites, SaaS products and back-office systems for clients, where I had started as a developer; the team of five delivered more than 400 of them."
 - Good News Consulting: "Part-time while studying. I designed and managed customised business systems across software development, infrastructure, ERP, CRM, e-commerce, and automation."
 
@@ -367,7 +367,7 @@ Stack: PHP, Symfony, AngularJS, then Angular with TypeScript and Node.js, MySQL,
 
 ## Associate Professor – Systems with PIC Microcontrollers Design, Universidad Yacambu
 
-Jan 2014 – Oct 2015 · Cabudare, Venezuela · Part-time
+Jan 2014 – Oct 2015 · Cabudare, Venezuela · Part-time, evenings
 
 #### Description
 
@@ -389,14 +389,14 @@ I teach specialist programmes in PIC microcontrollers, embedded systems, sensor 
 - Students: more than 100 a year
 - Research output: no publications; multiple prototypes; 10 conference presentations
 - Thesis panels: judge on 20 dissertations; assessor (adviser) on 5
-- Employment: part-time, alongside Disproweb and Corpoclic
+- Employment: part-time in the evenings, alongside full-time work at Disproweb and then Corpoclic
 - Rank: Associate Professor official
 - Supervision: undergraduate only
 - Topics: PIC microcontrollers, embedded systems, sensor integration, low-level programming
 
 ## Senior Software Developer Team Lead, Corpoclic C.A.
 
-Sep 2014 – Sep 2015 · Barquisimeto, Venezuela · Part-time
+Sep 2014 – Sep 2015 · Barquisimeto, Venezuela · Full-time
 
 ### More detail
 
@@ -411,7 +411,7 @@ Sep 2014 – Sep 2015 · Barquisimeto, Venezuela · Part-time
 - Products: JuegaEnLinea and GameBet, casino brands run by operators
 - Team: 5 developers
 - Reporting line: CTO
-- Employment: part-time, alongside part-time teaching at Universidad Yacambu
+- Employment: full-time; in the evenings he also taught at Universidad Yacambu
 - Data: MySQL and MongoDB only
 - Metrics: none
 
