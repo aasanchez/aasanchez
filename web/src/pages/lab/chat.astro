@@ -14,8 +14,8 @@ import AskChat from "../../components/AskChat.astro";
       server and no API key. Open the chat with the button in the bottom-right corner.
     </p>
     <p class="lead">
-      The model (Llama 3.2 1B, about 700 MB) downloads from Hugging Face, with its compiled code from GitHub, only after you press Start. Your browser
-      caches it. It answers only from a short facts file.
+      The model (Llama 3.2 1B, about 700 MB) and a small search model (about 130 MB) download from Hugging Face, with its compiled code from GitHub, only after you press Start. Your browser
+      caches them. Each question first retrieves the most relevant passages of Alexis's experience file (keyword search fused with embedding search), and only those reach the model. Every answer lists its sources.
     </p>
   </section>
   <AskChat />
