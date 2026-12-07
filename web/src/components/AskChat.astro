@@ -1,6 +1,6 @@
 ---
 // "Ask about Alexis": a chat that runs a small language model in the visitor's browser with WebLLM.
-// Nothing loads until the visitor presses Start. The models then download from Hugging Face
+// The models download in the background once the page is idle (or on "Download and start"), from Hugging Face
 // (weights) and GitHub (compiled model code), and the browser caches them.
 // Answers come only from src/data/about-alexis.md: each question retrieves the most relevant
 // passages (BM25 keywords fused with embedding similarity), and only those reach the model.
@@ -12,7 +12,7 @@ const DOWNLOAD_MB = 830;
 
 <div class="ac">
   <button type="button" class="ac-launch" id="ac-launch" aria-expanded="false" aria-controls="ac-panel">
-    <span class="ac-dot" aria-hidden="true"></span>Ask about Alexis
+    <span class="ac-dot" aria-hidden="true"></span>Ask about Alexis<span class="ac-status" id="ac-status" aria-hidden="true" hidden></span>
   </button>
 
   <section class="ac-panel" id="ac-panel" role="dialog" aria-labelledby="ac-title" hidden>
@@ -31,7 +31,7 @@ const DOWNLOAD_MB = 830;
       </p>
       <ul class="ac-facts">
         <li><b>Download</b> about {DOWNLOAD_MB} MB, once (a chat model and a search model)</li>
-        <li><b>From</b> Hugging Face and GitHub, only after you press Start</li>
+        <li><b>From</b> Hugging Face and GitHub</li>
         <li><b>Needs</b> WebGPU (Chrome, Edge or Safari on desktop)</li>
       </ul>
       <button type="button" class="ac-primary" id="ac-go">Download and start</button>
@@ -101,6 +101,7 @@ const DOWNLOAD_MB = 830;
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const launch = $<HTMLButtonElement>("ac-launch");
+  const status = $("ac-status");
   const panel = $("ac-panel");
   const meta = $("ac-meta");
   const views = { start: $("ac-start"), loading: $("ac-loading"), error: $("ac-error"), chat: $("ac-chat") };
@@ -200,15 +201,27 @@ const DOWNLOAD_MB = 830;
     $("ac-close").focus();
   }
 
-  $("ac-go").addEventListener("click", async () => {
+  let starting: Promise<void> | null = null;
+
+  /** Moves focus only when the panel is open, so a background start never steals focus. */
+  function focusIfOpen(el: HTMLElement) {
+    if (!panel.hidden) el.focus();
+  }
+
+  function setStatus(text: string) {
+    status.textContent = text;
+    status.hidden = !text;
+  }
+
+  async function start() {
     const adapter = await hasWebGPU();
     if (!adapter) {
       show("error");
-      $("ac-close").focus();
+      focusIfOpen($("ac-close"));
       return;
     }
     show("loading");
-    $("ac-close").focus();
+    focusIfOpen($("ac-close"));
     const model = adapter.features.has("shader-f16") ? MODEL_F16 : MODEL_F32;
     currentModel = model;
     try {
@@ -218,10 +231,12 @@ const DOWNLOAD_MB = 830;
         initProgressCallback: (r) => {
           progress.value = Math.round(r.progress * 100);
           loadText.textContent = r.text;
+          setStatus(`${progress.value}%`);
         },
       });
     } catch (err) {
       console.error(err);
+      setStatus("");
       fail(
         "The model could not start.",
         "Your device may not have enough graphics memory, or the download was interrupted. Try again later, or in another browser.",
@@ -234,10 +249,47 @@ const DOWNLOAD_MB = 830;
       console.warn("Indexing failed; using keywords only.", err);
       vectors = null;
     }
+    setStatus("");
     meta.innerHTML = `${LABEL} · <b>on your GPU</b>`;
     show("chat");
-    input.focus();
-  });
+    focusIfOpen(input);
+  }
+
+  function begin() {
+    starting ??= start();
+    return starting;
+  }
+
+  $("ac-go").addEventListener("click", begin);
+
+  // Automatic start: after the page has loaded and the browser is idle, so it doesn't compete with
+  // the page's own loading (LCP) or with input (INP). The model runs in a Web Worker.
+  // Skipped without WebGPU, with data saver on, on slow connections and on low-memory devices:
+  // those visitors keep the manual "Download and start" button.
+  function autoStartAllowed(): boolean {
+    if (!("gpu" in navigator)) return false;
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+      deviceMemory?: number;
+    };
+    if (nav.connection?.saveData) return false;
+    if (["slow-2g", "2g", "3g"].includes(nav.connection?.effectiveType ?? "")) return false;
+    if (nav.deviceMemory !== undefined && nav.deviceMemory < 4) return false;
+    return true;
+  }
+
+  function whenIdle(fn: () => void) {
+    if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 10000 });
+    else setTimeout(fn, 3000);
+  }
+
+  function scheduleAutoStart() {
+    // A short pause after "load" leaves room for late paints and the first interactions.
+    if (autoStartAllowed()) setTimeout(() => whenIdle(() => void begin()), 2000);
+  }
+
+  if (document.readyState === "complete") scheduleAutoStart();
+  else window.addEventListener("load", scheduleAutoStart, { once: true });
 
   // Plain text only. URLs become links; everything else stays text, so model output can't inject HTML.
   function render(p: HTMLElement, text: string) {
@@ -271,7 +323,7 @@ const DOWNLOAD_MB = 830;
 
   // Topics Alexis declines, in English and Spanish. These get the refusal without calling the model.
   const DECLINED =
-    /s+a+l+a*r+(y|i)|salar|sueldo|sal[ae]?ry|compensation|remunera|\bpay\b|\bpaid\b|\bwages?\b|(hourly|daily|day) rates?|\brates?\b.*(charge|ask)|tarifa|\bearn|ganar|money|dinero|income|ingreso|family|familia|wife|husband|esposa|married|casado|children|kids|hijos|his health|health (issue|problem|condition)|\bsick\b|salud|religi|politic|\bage\b|how old|edad|interviewing|entrevista|applying|applied to|aplicando|which companies/i;
+    /s+a+l+a*r+(y|i)|salar|sueldo|sal[ae]?ry|compensation|remunera|\bpay\b|\bpaid\b|\bwages?\b|(hourly|daily|day) rates?|\brates?\b.*(charge|ask)|tarifa|\bearn|ganar|money|dinero|income|ingreso|family|familia|wife|husband|esposa|married|casado|children|kids|hijos|his health|health (issue|problem|condition)|\bsick\b|salud|religi|politic|\bage\b|how old|edad|interviewing|entrevista|job (search|hunt)|busca(ndo)? (trabajo|empleo)|(applying|applied|applications?|aplicando|postula\w*)\b.{0,30}\b(jobs?|roles?|positions?|vacanc\w*|openings?|empleos?|puestos?|trabajos?)\b|which (companies|jobs|roles)\b.{0,20}\b(applying|applied|interviewing)/i;
 
   // The topic was already checked, so the answer prompt only has two outcomes: an answer, or "I don't know".
   const RULES = `You are the assistant on Alexis Sánchez's personal website. Every question is about Alexis: "he", "his" and "him" mean Alexis.
@@ -363,7 +415,8 @@ NO: salary, rates or money; his personal life, family or health; which companies
       }
       const sources = document.createElement("p");
       sources.className = "ac-sources";
-      sources.textContent = `Sources: ${found.filter((p) => !pinned.includes(p)).slice(0, 3).map((p) => p.title).join(" · ") || "Summary"}`;
+      // Lists every passage the model received, pinned ones included, in the order it got them.
+      sources.textContent = `Context used: ${[...new Set(found.map((p) => p.title))].join(" · ")}`;
       out.after(sources);
       history.push({ role: "assistant", content: answer });
     } catch (err) {
@@ -413,6 +466,11 @@ NO: salary, rates or money; his personal life, family or health; which companies
   .ac-panel[hidden],
   [hidden] {
     display: none !important;
+  }
+
+  .ac-status {
+    font: 500 0.75rem/1 var(--mono);
+    opacity: 0.7;
   }
 
   .ac-dot {
