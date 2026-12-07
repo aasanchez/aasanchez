@@ -32,7 +32,7 @@ const DOWNLOAD_MB = 1100;
       <ul class="ac-facts">
         <li><b>Download</b> about <span id="ac-size">{DOWNLOAD_MB}</span> MB, once (a chat model and a search model)</li>
         <li><b>From</b> Hugging Face and GitHub</li>
-        <li><b>Needs</b> WebGPU (Chrome, Edge or Safari on desktop)</li>
+        <li><b>Needs</b> WebGPU: Chrome, Edge or Safari, or a recent phone</li>
       </ul>
       <button type="button" class="ac-primary" id="ac-go">Download and start</button>
       <p class="ac-ghost">
@@ -50,8 +50,7 @@ const DOWNLOAD_MB = 1100;
     <div class="ac-body" id="ac-error" hidden>
       <p><b id="ac-error-title">Your browser can't run the model.</b></p>
       <p id="ac-error-text">
-        This chat needs WebGPU, which this browser doesn't offer. It works in Chrome, Edge or Safari on a desktop or
-        laptop.
+        This chat needs WebGPU, which this browser doesn't offer. It works in Chrome, Edge or Safari on a laptop or desktop, and on recent phones (iOS 26, or Chrome on a recent Android).
       </p>
       <p class="ac-ghost">
         Meanwhile, the <a href={withBase("/#experience")}>experience</a> and <a href={withBase("/#skills")}>skills</a>
@@ -93,7 +92,14 @@ const DOWNLOAD_MB = 1100;
     lfm: { id: "LFM2.5-1.2B-Instruct", label: "LFM2.5 1.2B", mb: 700 },
     llama: { id: "Llama-3.2-1B-Instruct", label: "Llama 3.2 1B", mb: 700 },
   };
-  const choice = MODELS[new URLSearchParams(location.search).get("model") ?? ""] ?? MODELS.qwen;
+  // Phones and tablets: touch-first or mobile user agent. They get the small model and no automatic download,
+  // so nobody pulls a gigabyte over mobile data or runs out of GPU memory on a phone.
+  const isMobile =
+    (navigator as Navigator & { userAgentData?: { mobile?: boolean } }).userAgentData?.mobile === true ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && matchMedia("(pointer: coarse)").matches);
+  const choice =
+    MODELS[new URLSearchParams(location.search).get("model") ?? ""] ?? (isMobile ? MODELS["qwen-small"] : MODELS.qwen);
   const MODEL_F16 = `${choice.id}-q4f16_1-MLC`;
   const MODEL_F32 = `${choice.id}-q4f32_1-MLC`;
   const EMBEDDER = "snowflake-arctic-embed-s-q0f32-MLC-b4";
@@ -280,6 +286,7 @@ const DOWNLOAD_MB = 1100;
   // those visitors keep the manual "Download and start" button.
   function autoStartAllowed(): boolean {
     if (!("gpu" in navigator)) return false;
+    if (isMobile) return false;
     const nav = navigator as Navigator & {
       connection?: { saveData?: boolean; effectiveType?: string };
       deviceMemory?: number;
