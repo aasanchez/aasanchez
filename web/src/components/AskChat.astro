@@ -32,8 +32,12 @@ const DOWNLOAD_MB = 1100;
       <ul class="ac-facts">
         <li><b>Download</b> about <span id="ac-size">{DOWNLOAD_MB}</span> MB, once (a chat model and a search model)</li>
         <li><b>From</b> Hugging Face and GitHub</li>
-        <li><b>Needs</b> WebGPU: Chrome, Edge or Safari, or a recent phone</li>
+        <li><b>Needs</b> WebGPU: Chrome, Edge or Safari on a laptop or desktop</li>
       </ul>
+      <p class="ac-warn" id="ac-phone" role="note" hidden>
+        <b>Phones aren't supported yet.</b> The model often fails to load or stops on a phone. For a working chat, open
+        this page on a laptop or desktop.
+      </p>
       <button type="button" class="ac-primary" id="ac-go">Download and start</button>
       <p class="ac-ghost">
         Prefer reading? The <a href={withBase("/#experience")}>experience section</a> has the same facts.
@@ -50,7 +54,7 @@ const DOWNLOAD_MB = 1100;
     <div class="ac-body" id="ac-error" hidden>
       <p><b id="ac-error-title">Your browser can't run the model.</b></p>
       <p id="ac-error-text">
-        This chat needs WebGPU, which this browser doesn't offer. It works in Chrome, Edge or Safari on a laptop or desktop, and on recent phones (iOS 26, or Chrome on a recent Android).
+        This chat needs WebGPU, which this browser doesn't offer. It works in Chrome, Edge or Safari on a laptop or desktop.
       </p>
       <p class="ac-ghost">
         Meanwhile, the <a href={withBase("/#experience")}>experience</a> and <a href={withBase("/#skills")}>skills</a>
@@ -108,6 +112,11 @@ const DOWNLOAD_MB = 1100;
   // Show the chosen model and its size before anything downloads (130 MB is the search model).
   document.getElementById("ac-size")!.textContent = String(choice.mb + 130);
   document.getElementById("ac-meta")!.innerHTML = `${LABEL} · <b>runs in your browser</b>`;
+  // Phones can start the chat, but they get a clear warning first: on a Pixel the model fails to run.
+  if (isMobile) {
+    document.getElementById("ac-phone")!.hidden = false;
+    document.getElementById("ac-go")!.textContent = "Try anyway";
+  }
   const MAX_TURNS = 2; // earlier turns drop out so the prompt fits the 4,096-token window
   const CONTEXT_CHARS = 5200; // about 1,400 tokens of retrieved passages per question
 
@@ -705,6 +714,15 @@ NO: salary, rates or money; his personal life, family or health; which companies
     color: var(--bg);
     font: 600 0.92rem var(--sans);
     cursor: pointer;
+  }
+
+  .ac-warn {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    font-size: 0.9rem;
   }
 
   .ac-ghost {
