@@ -11,6 +11,7 @@ Cleaned from Alexis's private experience base: job applications, interview notes
 - Most recent role: Head of Engineering at QTech Games (Dec 2024 – Sep 2026). Since December 2024 he is also self-employed through NagWara.
 - He is available now and open to remote or hybrid engineering leadership roles.
 - Main technologies: Go, TypeScript, Python, Java and PHP; React, Next.js, Angular, Svelte and Astro; Kubernetes, AWS, Azure and GCP; RAG and AI agents.
+- Years per technology are not listed; the 20 and ten years above count his whole career, not time with one technology.
 - Languages: Spanish (native), English (C1), Portuguese (B1).
 - Education: Electronic and Computer Engineering, Computer Sciences, Universidad Yacambú, Venezuela (2006 – 2012). No certifications.
 - Contact: LinkedIn https://www.linkedin.com/in/aasanchezo/ and GitHub https://github.com/aasanchez
@@ -497,6 +498,7 @@ Stack: PHP, Perl, MySQL, PostgreSQL, Apache, HTML, CSS, JavaScript; database rep
 - Next.js in the React roles: Game Lounge, Payslip, EVA Global, QTech Games. Vite at Payslip, EVA Global and QTech Games.
 - Azure at WA Technology and EVA Global. Elasticsearch at EVA Global, WA Technology and QTech Games.
 - Keycloak, OAuth 2.0 and OpenID Connect at EVA Global and QTech Games. OpenTelemetry at Payslip, EVA Global, WA Technology and QTech Games.
+- Kubernetes at Game Lounge, EVA Global, WA Technology and QTech Games.
 - Jenkins at Good News Consulting and Disproweb. Neo4j at Payslip.
 - AI and LLM engineering: RAG, agents with human-in-the-loop guardrails, internal AI harnesses, pgVector, FAISS, Text-to-SQL, Bedrock, SageMaker, Vertex AI, Hugging Face BERT.
 - Data and messaging: PostgreSQL, MySQL, MongoDB, Cassandra, ClickHouse, Hadoop, Kafka, RabbitMQ, Redis.
