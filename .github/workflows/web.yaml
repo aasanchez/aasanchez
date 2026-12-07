@@ -33,6 +33,10 @@ jobs:
       # (astro check + astro build) and uploads dist/ as the Pages artifact.
       - name: Install, check and build
         uses: withastro/action@v6
+        env:
+          # Transformers.js depends on onnxruntime-node, whose install script downloads native binaries.
+          # The site only uses the browser runtime, so skip that download (it can time out on runners).
+          ONNXRUNTIME_NODE_INSTALL: skip
         with:
           path: web
           node-version: 24
