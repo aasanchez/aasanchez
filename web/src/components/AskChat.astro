@@ -7,11 +7,17 @@
 // Before that, Meta's Llama Prompt Guard 2 (22M) checks each question for prompt injection, also in the browser.
 import { withBase } from "../lib/url";
 
+interface Props {
+  /** Download the models on their own once the page is idle. Off by default: visitors start the chat themselves. */
+  autoStart?: boolean;
+}
+const { autoStart = false } = Astro.props;
+
 const MODEL_LABEL = "Qwen2.5 1.5B";
 const DOWNLOAD_MB = 1100;
 ---
 
-<div class="ac">
+<div class="ac" id="ac" data-autostart={autoStart ? "" : undefined}>
   <button type="button" class="ac-launch" id="ac-launch" aria-expanded="false" aria-controls="ac-panel">
     <span class="ac-dot" aria-hidden="true"></span>Ask about Alexis<span class="ac-status" id="ac-status" aria-hidden="true" hidden></span>
   </button>
@@ -222,7 +228,24 @@ const DOWNLOAD_MB = 1100;
     panel.hidden = true;
     launch.hidden = false;
     launch.setAttribute("aria-expanded", "false");
+    clearNotice();
     launch.focus();
+  }
+
+  // Keeps the launcher above the cookie notice while both show and they would overlap (narrow screens, phones).
+  const notice = document.getElementById("privacy-notice");
+  function clearNotice() {
+    let lift = 0;
+    if (notice && !notice.hidden) {
+      const n = notice.getBoundingClientRect();
+      const l = launch.getBoundingClientRect();
+      if (l.right > n.left && l.left < n.right) lift = Math.ceil(innerHeight - n.top + 12);
+    }
+    launch.style.bottom = lift ? `${lift}px` : "";
+  }
+  if (notice) {
+    new MutationObserver(clearNotice).observe(notice, { attributes: true, attributeFilter: ["hidden"] });
+    new ResizeObserver(clearNotice).observe(notice);
   }
 
   launch.addEventListener("click", open);
@@ -356,8 +379,11 @@ const DOWNLOAD_MB = 1100;
     );
   }
 
-  if (document.readyState === "complete") scheduleAutoStart();
-  else window.addEventListener("load", scheduleAutoStart, { once: true });
+  // Only pages that ask for it (the lab page) download on their own; elsewhere the visitor presses Start.
+  if ($("ac").hasAttribute("data-autostart")) {
+    if (document.readyState === "complete") scheduleAutoStart();
+    else window.addEventListener("load", scheduleAutoStart, { once: true });
+  }
 
   // Plain text only. URLs become links; everything else stays text, so model output can't inject HTML.
   function render(p: HTMLElement, text: string) {
