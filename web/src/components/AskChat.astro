@@ -323,7 +323,8 @@ const DOWNLOAD_MB = 1100;
       () =>
         whenIdle(async () => {
           const adapter = await navigator.gpu.requestAdapter().catch(() => null);
-          if (adapter) void begin();
+          // Recheck: the connection may have switched from Wi-Fi to cellular during the wait.
+          if (adapter && autoStartAllowed()) void begin();
         }),
       2000,
     );
