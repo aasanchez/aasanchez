@@ -12,15 +12,20 @@ type Reply =
 
 export class PromptGuard {
   private worker: Worker | null = null;
+  private broken: Error | null = null;
   private next = 0;
-  private waiting = new Map<number, { resolve: (r: Reply) => void; onProgress?: (p: Progress) => void }>();
+  private waiting = new Map<
+    number,
+    { resolve: (r: Reply) => void; reject: (e: Error) => void; onProgress?: (p: Progress) => void }
+  >();
   private files = new Map<string, Progress>();
 
   private call(msg: { type: "load" } | { type: "score"; text: string }, onProgress?: (p: Progress) => void) {
+    if (this.broken) return Promise.reject(this.broken);
     this.worker ??= this.spawn();
     const id = this.next++;
-    return new Promise<Reply>((resolve) => {
-      this.waiting.set(id, { resolve, onProgress });
+    return new Promise<Reply>((resolve, reject) => {
+      this.waiting.set(id, { resolve, reject, onProgress });
       this.worker!.postMessage({ id, ...msg });
     });
   }
@@ -46,6 +51,16 @@ export class PromptGuard {
       this.waiting.delete(r.id);
       job.resolve(r);
     };
+    // A worker that fails to load (or crashes) fires "error", not a message: fail every pending call,
+    // so the chat falls back to its other checks instead of waiting forever.
+    const fail = (e: Event) => {
+      this.broken = new Error(e instanceof ErrorEvent && e.message ? e.message : "Prompt Guard worker failed");
+      for (const job of this.waiting.values()) job.reject(this.broken);
+      this.waiting.clear();
+      worker.terminate();
+    };
+    worker.onerror = fail;
+    worker.onmessageerror = fail;
     return worker;
   }
 
