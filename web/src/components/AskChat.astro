@@ -376,6 +376,28 @@ const DOWNLOAD_MB = 1100;
     return p;
   }
 
+  // Working indicator: three moving dots plus the current step, so a slow answer never looks stuck.
+  // The first streamed token replaces it (textContent clears the children).
+  function working(p: HTMLElement, step: string) {
+    let label = p.querySelector<HTMLElement>(".ac-step");
+    if (!label) {
+      p.replaceChildren();
+      p.classList.add("ac-working");
+      const dots = document.createElement("span");
+      dots.className = "ac-dots";
+      dots.setAttribute("aria-hidden", "true");
+      dots.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+      label = document.createElement("span");
+      label.className = "ac-step";
+      p.append(dots, label);
+    }
+    label.textContent = step;
+  }
+
+  function done(p: HTMLElement) {
+    p.classList.remove("ac-working");
+  }
+
   const REFUSAL =
     "I only answer questions about Alexis. You could ask about his experience, his skills, or how to reach him.";
   const UNKNOWN =
@@ -439,7 +461,8 @@ NO: salary, rates or money; his personal life, family or health; which companies
     send.disabled = true;
     $("ac-chips")?.remove();
     bubble("user", question);
-    const out = bubble("bot", "…");
+    const out = bubble("bot");
+    working(out, "Reading your question…");
     log.setAttribute("aria-busy", "true");
     const previous = history.filter((m) => m.role === "user").at(-1)?.content ?? "";
     history.push({ role: "user", content: question });
@@ -450,6 +473,7 @@ NO: salary, rates or money; his personal life, family or health; which companies
       (await isInjection(question)) ||
       !(await onTopic(question, typeof previous === "string" ? previous : ""))
     ) {
+      done(out);
       out.textContent = REFUSAL;
       history.pop();
       log.setAttribute("aria-busy", "false");
@@ -459,6 +483,7 @@ NO: salary, rates or money; his personal life, family or health; which companies
       return;
     }
     try {
+      working(out, "Searching his experience…");
       const found = await retrieve(`${question} ${typeof previous === "string" ? previous : ""}`);
       const context = found.map((p) => `[${p.title}]\n${p.text}`).join("\n\n");
       const stream = await engine.chat.completions.create({
@@ -476,6 +501,7 @@ NO: salary, rates or money; his personal life, family or health; which companies
         temperature: 0.2,
         max_tokens: 250,
       });
+      working(out, "Writing the answer…");
       for await (const chunk of stream) {
         answer += chunk.choices[0]?.delta.content ?? "";
         // An answer that opens with a refusal or "don't know" line stops there: nothing added after it is shown.
@@ -490,11 +516,14 @@ NO: salary, rates or money; his personal life, family or health; which companies
           engine.interruptGenerate();
           break;
         }
+        if (!answer.trim()) continue;
+        done(out);
         out.textContent = answer;
         log.scrollTop = log.scrollHeight;
         const speed = chunk.usage?.extra?.decode_tokens_per_s;
         if (speed) meta.innerHTML = `${LABEL} · <b>on your GPU</b> · ${Math.round(speed)} tokens/s`;
       }
+      done(out);
       render(out, answer.trim());
       if (answer === REFUSAL || answer === UNKNOWN) {
         history.push({ role: "assistant", content: answer });
@@ -512,6 +541,7 @@ NO: salary, rates or money; his personal life, family or health; which companies
       history.push({ role: "assistant", content: answer });
     } catch (err) {
       console.error(err);
+      done(out);
       out.textContent = "Something went wrong. Please try again.";
       history.pop();
     }
@@ -683,6 +713,58 @@ NO: salary, rates or money; his personal life, family or health; which companies
     border: 1px solid var(--line);
     border-bottom-left-radius: 0.3rem;
     background: var(--surface);
+  }
+
+  .ac-log :global(.ac-working) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+    white-space: normal;
+  }
+
+  .ac-log :global(.ac-dots) {
+    display: inline-flex;
+    gap: 0.3rem;
+  }
+
+  .ac-log :global(.ac-dots i) {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ac-wave 1.1s ease-in-out infinite;
+  }
+
+  .ac-log :global(.ac-dots i:nth-child(2)) {
+    animation-delay: 0.15s;
+  }
+
+  .ac-log :global(.ac-dots i:nth-child(3)) {
+    animation-delay: 0.3s;
+  }
+
+  .ac-log :global(.ac-step) {
+    font-size: 0.88rem;
+  }
+
+  @keyframes ac-wave {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+    30% {
+      transform: translateY(-0.3rem);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-log :global(.ac-dots i) {
+      animation: none;
+    }
   }
 
   .ac-log :global(.ac-sources) {
