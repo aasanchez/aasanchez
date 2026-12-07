@@ -6,10 +6,26 @@ Cleaned from Alexis's private experience base: job applications, interview notes
 
 ## Summary
 
+- Alexis Sánchez is a technology leader based in Málaga, Spain, with permanent residency in Spain.
+- He has built software for more than 20 years and led engineering teams of iGaming, EV charging and payroll platforms for more than ten.
+- Most recent role: Head of Engineering at QTech Games (Dec 2024 – Sep 2026). Since December 2024 he is also self-employed through NagWara.
+- He is available now and open to remote or hybrid engineering leadership roles.
 - Main technologies: Go, TypeScript, Python, Java and PHP; React, Next.js, Angular, Svelte and Astro; Kubernetes, AWS, Azure and GCP; RAG and AI agents.
 - Languages: Spanish (native), English (C1), Portuguese (B1).
 - Education: Electronic and Computer Engineering, Computer Sciences, Universidad Yacambú, Venezuela (2006 – 2012). No certifications.
 - Contact: LinkedIn https://www.linkedin.com/in/aasanchezo/ and GitHub https://github.com/aasanchez
+
+## Team sizes and leadership
+
+- His biggest organisation: 117 engineers at EVA Global (about 87 employees and 30 contractors) across Málaga, Berlin, Munich, Sofia, Mexico, Manila and Vienna, with 6 direct reports who managed other managers.
+- He has coordinated more than 10 engineering teams at once.
+- Game Lounge Group: 60 engineers, with 10 managers and tech leads reporting to him.
+- QTech Games: 50 engineers, with 4 managers reporting to him.
+- FPO Gambling: 40 engineers, with 5 direct reports.
+- RoundTable: grew the front-end team from 24 to 37 engineers, with 2 engineering managers reporting to him.
+- WA Technology: grew the casino teams from 6 to more than 12 engineers.
+- Corpoclic and Disproweb: led teams of 5 developers. Payslip: mentored 3 developers.
+- He reported to the CTO at QTech Games, WA Technology, EVA Global and Game Lounge, to the Chief Architect at RoundTable, and to the founder at FPO.
 
 ## Delivery metrics and reporting
 
