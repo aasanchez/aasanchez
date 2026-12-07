@@ -1,0 +1,22 @@
+---
+// Temporary test page for the "Ask about Alexis" chat. Not linked from the site and not indexed.
+// The cookie notice is off here: this page downloads a model from Hugging Face and GitHub when the visitor asks.
+import Base from "../../layouts/Base.astro";
+import AskChat from "../../components/AskChat.astro";
+---
+
+<Base title="Lab: Ask about Alexis" description="Test page for an in-browser AI chat." noindex notice={false}>
+  <section class="section section-first">
+    <p class="eyebrow">Lab</p>
+    <h1 class="headline">Ask about <em>Alexis</em>.</h1>
+    <p class="lead">
+      This is a test of a chat that runs a small language model in your browser with WebLLM and WebGPU. There is no
+      server and no API key. Open the chat with the button in the bottom-right corner.
+    </p>
+    <p class="lead">
+      The model (Llama 3.2 1B, about 700 MB) downloads from Hugging Face, with its compiled code from GitHub, only after you press Start. Your browser
+      caches it. It answers only from a short facts file.
+    </p>
+  </section>
+  <AskChat />
+</Base>
