@@ -16,6 +16,8 @@ import AskChat from "../../components/AskChat.astro";
     <p class="lead">
       The model (Qwen2.5 1.5B, about 1 GB; add <code>?model=qwen-small</code>, <code>qwen3</code>, <code>lfm</code> or <code>llama</code> to the address to compare others) and a small search model (about 130 MB) download in the background from Hugging Face, with their compiled code from GitHub, once this page has finished loading. On mobile data, on phones that don't report Wi-Fi, with data saver or on a slow connection, they wait until you press Start, and phones get a smaller model (Qwen2.5 0.5B, about 300 MB) with a warning that phones aren't supported yet. Your browser
       caches them. Each question first retrieves the most relevant passages of Alexis's experience file (keyword search fused with embedding search), and only those reach the model. Every answer lists its sources.
+      Before that, Meta's Llama Prompt Guard 2 (22M, about 95 MB with its runtime) checks each question for prompt
+      injection and jailbreak attempts, also in your browser. Built with Llama.
     </p>
   </section>
   <AskChat />
