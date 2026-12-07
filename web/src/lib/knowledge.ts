@@ -48,7 +48,7 @@ export function toPassages(markdown: string): Passage[] {
 }
 
 const STOP = new Set(
-  "a an and are as at be by did does do for from has have he his how i in is it its of on or that the this to was were what when where which who why with you your about alexis sanchez".split(
+  "a an and are as at be by did does do for from has have he his him how i in is it its of on or that the this to was were what when where which who why with you your about alexis sanchez know knows tell me much many can could would should any ever worked work".split(
     " ",
   ),
 );
